@@ -1,0 +1,55 @@
+{
+  "version": "replay-3.0",
+  "model": "deepseek-flash",
+  "temperature": 0.2,
+  "thinking": "disabled",
+  "seed": 42,
+  "n_main": 300,
+  "n_horizon": 300,
+  "horizons": [
+    10,
+    30,
+    50,
+    100
+  ],
+  "main_budget": {
+    "1": 30,
+    "2": 12,
+    "3": 20
+  },
+  "refresh": 4,
+  "beam_width": 2,
+  "depth": 3,
+  "tree_visits": 24,
+  "probe_count": 2,
+  "history_length": 40,
+  "t1_chain": [
+    4,
+    8
+  ],
+  "max_dialogue_moves": 10,
+  "score": "fraction of subgoals satisfied averaged over nominal budget, success absorbing, failures at exhaustion held at last progress",
+  "cost_cap_cny": 480,
+  "controllers": [
+    "Open",
+    "Blind",
+    "ReAct",
+    "PlanExec",
+    "Event",
+    "Reflexion",
+    "Repair",
+    "ToT",
+    "LATS"
+  ],
+  "controls": [
+    "Random",
+    "Repeat",
+    "Fixed",
+    "Greedy"
+  ],
+  "branch": 3,
+  "reflection_memory": 3,
+  "recent": 6,
+  "window": 4,
+  "max_tokens": 384
+}

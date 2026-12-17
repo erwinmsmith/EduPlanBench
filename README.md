@@ -2,7 +2,13 @@
 
 EduPlanBench is a Python benchmark for long-horizon agentic learning planning. It builds task instances from real education datasets, runs different planning agent systems in a closed-loop learning environment, records episode traces, and exports track-specific evaluation tables.
 
-The current implementation supports three tracks:
+## Replay edition
+
+Use the [replay experiment guide](replay/README.md) for the updated benchmark. It includes nine executable controllers, four rule baselines, task builders, a paired budget sweep and offline trajectory verification. Replay uses T1 for prerequisite planning, T2 for dialogue reconstruction and T3 for response replay. Its scores and task banks are separate from the original simulator.
+
+## Original simulator edition
+
+The commands, dataset sizes, track numbering and supplementary material below describe the original simulator. It supports three tracks:
 
 - Track 1, `track1_text_math`: text-math misconception diagnosis, remediation, and replanning using local Eedi data plus MathDial and MisstepMath.
 - Track 2, `track2_mooc_planning`: MOOC knowledge-path and resource planning using the MOOCCubeX concept/resource graph.

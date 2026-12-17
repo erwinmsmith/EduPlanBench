@@ -1,0 +1,7 @@
+bank/
+source/
+run*/
+pilot*/
+tables/
+paper/
+*.sqlite*
