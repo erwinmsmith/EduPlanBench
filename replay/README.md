@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [teaching pilots](teaching_pilot/README.md) test cross-assignment evidence, mathematical feedback and knowledge tracing with cumulative assessments on the existing data sources.
+
 The [cross-track design audit](construct_audit/README.md) checks paired scores, teaching shortcuts and the value of student feedback. It keeps the clinical review, native dialogue and hidden-state KT protocols separate.
 
 The [Track 1 sequential comparison pilot](eduplan_v3/rounds/README.md) tests whole-chapter teaching with conditional skipping, deferral, greedy feedback, independent pairs and fitted planning on four held-out MOOCCubeX groups.
