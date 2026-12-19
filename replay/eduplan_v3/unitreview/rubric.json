@@ -1,0 +1,468 @@
+{
+  "acad580622f7f5973d02232ddfc3e5124c265071e3805b4ea6e86f4f30f8bf32": [
+    {
+      "item": "243a14c26529dabc965c107a7cfb9967661589b2d93bf9139e93aa163d55fc1d",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "一般 BST 查找"
+    },
+    {
+      "item": "10247987eb41751ebe769e20ea54d52ac7fffad1730a3aa5ecf536fd1b2c6a76",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "以树高计查找"
+    },
+    {
+      "item": "ba76cbaf94e3e63849da1a4e32a45a521b858f4a19c6b76f418a3f2e941d73ef",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "一般 BST 查找上界"
+    },
+    {
+      "item": "83a08975044ab6d7fef7b8948bac2025b65d2e9ba74f23ae7c8caa9efbf31285",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "平衡 BST 查找上界"
+    },
+    {
+      "item": "faa79b4c5059fd9efa406dd35fc9d846f92d38067236251ec3b9aad94804acac",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "AVL 查找"
+    },
+    {
+      "item": "12509457e270641ff60ea0f863d2ca631d88eb264791b0a1d4b4f5b3c8a4adb3",
+      "domain": "bst",
+      "operation": "",
+      "cue": "AVL 插入"
+    },
+    {
+      "item": "ce4c2baeb75541e7105a7e35b60612e0333c38b6597c5abda70a8449c5d3ebd4",
+      "domain": "bst",
+      "operation": "",
+      "cue": "AVL 删除"
+    },
+    {
+      "item": "8c285d7c9247a403042cc45abd9953f0e6602334c879de2c0d5ded3656bcdeb3",
+      "domain": "btree",
+      "operation": "",
+      "cue": "B 树节点内查找"
+    },
+    {
+      "item": "d0d79241e1af505451ed834ce489796454cb152d7cebf237b1c703b8a4ff8548",
+      "domain": "count",
+      "operation": "",
+      "cue": "计数排序取值域"
+    },
+    {
+      "item": "87d7e5d34e214cceab9b936e853354323d3a6938aa3645473472ab08c77f57e7",
+      "domain": "count",
+      "operation": "",
+      "cue": "计数排序"
+    },
+    {
+      "item": "ec7944659de3e145436c02fd282e160e7d3be99f3ee5500b5b1006b7363f3367",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "二叉堆插入"
+    },
+    {
+      "item": "88a6de465b3d17810a94f0d24f8c4b781ce90b5453ab6a04af6aeba307b609ad",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "二叉堆删除"
+    },
+    {
+      "item": "80c37da113efaa40443a82e7b177816a83b26cb9dc190a3af6410bb6bf3c4011",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "逐项插入建堆"
+    },
+    {
+      "item": "1f4fa1906d4969f037ca975826d24cb04e4d79394f568cf0ae37e7afaf1e818d",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "Floyd 建堆"
+    },
+    {
+      "item": "c94da10da70f493799f7cf84f22d8b83b9303ed0d77c0ae8e22d53b3b0ee1f50",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "逐项插入建堆复核"
+    },
+    {
+      "item": "ad3103ca055f11994db9d33a23f2ab6bb417b83630c61f5265f2fab36d11aa9a",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "Floyd 建堆复核"
+    },
+    {
+      "item": "90502fa15a7958b9f82979f0a389352dcb04d8977a7d8ad17adbb57286e5e452",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "堆排序"
+    },
+    {
+      "item": "cb93f2bc3c56ff28faf95f5550ef5a1f0b46e9819db4497bffa3486a1f1f8fe8",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "蛮力匹配"
+    },
+    {
+      "item": "e427556e706de78a7dad1df435ba83c1704cd7a429c8eb20faadf9b7b90262af",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "KMP"
+    },
+    {
+      "item": "01fa9d4b131ebdd560384bd1015020f074799ba6a6510cd606e88561c86bf8ee",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "蛮力匹配最坏情形"
+    },
+    {
+      "item": "9cf2fb1fffb9308e2aa5607e887f9b2737bc2672683fd85a00627b0d5704e794",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "KMP 查找"
+    },
+    {
+      "item": "2592abc674fd555ae97b26fdae05bbbddc940e9b6318caac56a84874077d7adc",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "BM 最好与最坏情形"
+    },
+    {
+      "item": "54a075add624e1b8e93d3eddb445617b57578f2f46c0ba02b37c2855a523c36c",
+      "domain": "partition",
+      "operation": "",
+      "cue": "快速排序平均情形"
+    },
+    {
+      "item": "87179121bffae7ca8d73e9f5b38fc0ca9322a23913d2d78d54641acb5e4eb4d8",
+      "domain": "partition",
+      "operation": "",
+      "cue": "快速选择中位数"
+    },
+    {
+      "item": "1c5c19de9ad266c904f211c806527895f174dc4366cd69c85bf9906d89ad2f4b",
+      "domain": "partition",
+      "operation": "",
+      "cue": "以中位数作轴点"
+    }
+  ],
+  "8b0058b976e4cf1244c05f6bbbe4cb116f180f9c874a512753ce873f3915487e": [
+    {
+      "item": "75bed7da6a402c3bd0b4b97ce2af9fb26ace83d78abc9d07bf072fac4fead4d9",
+      "domain": "code",
+      "operation": "",
+      "cue": "循环边界"
+    },
+    {
+      "item": "0446b8a8011db5aa6e2bfdec584934e68717bebf0e1822b88503b428e27dba55",
+      "domain": "code",
+      "operation": "",
+      "cue": "递归求和"
+    },
+    {
+      "item": "46d2fb3d16f600d9d5ca9a7a55deef8ed61bd4db84d5999f0ab1f8fd722355c9",
+      "domain": "code",
+      "operation": "",
+      "cue": "递归 Fibonacci"
+    },
+    {
+      "item": "184fa98d3ddfff72e722e29ce34d6b802da5d5f03b47855a0d399a1406264670",
+      "domain": "code",
+      "operation": "",
+      "cue": "动态规划 Fibonacci"
+    },
+    {
+      "item": "671453d055aa910e1728a4eccf8e78821b7c6d3d052ee46f2fb9c176cdcb207b",
+      "domain": "code",
+      "operation": "",
+      "cue": "动态规划 LCS"
+    },
+    {
+      "item": "f927a7351daf84ae3c3c593ffc8ee446d078914dd9b4652411ebf445d6eff8ba",
+      "domain": "code",
+      "operation": "",
+      "cue": "三段函数"
+    },
+    {
+      "item": "f6ac6257f15b95b6ca94fe9a6283e8c21e4b70e46b43fede395e162bfdc49607",
+      "domain": "code",
+      "operation": "",
+      "cue": "数组逆置"
+    },
+    {
+      "item": "3e764bdf9f823d434dff8198425cf9b3c0496a9e79f73e62451d97d8c06574f6",
+      "domain": "vector",
+      "operation": "",
+      "cue": "定额扩容"
+    },
+    {
+      "item": "c4790aad82c1e9d11d0fa23ca679770f85c7fa390fa5d59246a80f1c3cd712b3",
+      "domain": "vector",
+      "operation": "",
+      "cue": "两种扩容策略"
+    },
+    {
+      "item": "7f6270786cf4073612ef17faa2e2c5e296cfbf69ee68775b538e553945baedb1",
+      "domain": "vector",
+      "operation": "sequential shift",
+      "cue": "无序向量去重"
+    },
+    {
+      "item": "80cad8e1725a012520eb185c59febb598e22e3cf0d57f40c1e793fa535f92978",
+      "domain": "vector",
+      "operation": "sequential shift",
+      "cue": "有序向量朴素去重"
+    },
+    {
+      "item": "2d16aeab407197c340e4914b0936cbc5553ee0419837dbc3612bf57c1a41261f",
+      "domain": "vector",
+      "operation": "sequential shift",
+      "cue": "有序向量高效去重"
+    },
+    {
+      "item": "ceb509fdf14918bd333403c5af16301927895c82db2c20b2c89b41aca9387261",
+      "domain": "vector",
+      "operation": "search",
+      "cue": "二分查找最优情形"
+    },
+    {
+      "item": "c13a6586d69c4d1c49d8042c5849cedc3b294f5430e39fb70fa4192405d6d229",
+      "domain": "vector",
+      "operation": "search",
+      "cue": "插值查找平均情形"
+    },
+    {
+      "item": "dccae8cba3f7b3ed2edca808e4c071310db8b25fd0235d9709f820a60b6a2d7d",
+      "domain": "vector",
+      "operation": "sort",
+      "cue": "归并排序"
+    },
+    {
+      "item": "ad4869e8ec8d215b7055494aec753da0db200ff3e3efa95461e408e6ea381c6e",
+      "domain": "vector",
+      "operation": "",
+      "cue": "扩容均摊比较"
+    },
+    {
+      "item": "c8a9eefde52381dedc6877ae9fcaaca5b3da519b3555269f1550507595cf7717",
+      "domain": "vector",
+      "operation": "search",
+      "cue": "递归和迭代查找"
+    },
+    {
+      "item": "681b94426b79d7573fcb1f6efc904130ffe8336732aec7c0efe993f344c37373",
+      "domain": "vector",
+      "operation": "sequential shift",
+      "cue": "区间删除"
+    },
+    {
+      "item": "81f0d14d6f95ecc0464fb2e3219b1ecae8444dadcf914af27547d0ecac385d54",
+      "domain": "list",
+      "operation": "search",
+      "cue": "有序链表二分查找"
+    },
+    {
+      "item": "03baeaa51a94757c0704fdbba89cca714831aead16e601086b17c1eeae789064",
+      "domain": "list",
+      "operation": "sort",
+      "cue": "选择和冒泡排序"
+    },
+    {
+      "item": "879d9ea41628098e2bb9221fc813adcf2faf5194b6d4a1defd6b8a9901cdbbe8",
+      "domain": "list",
+      "operation": "sort",
+      "cue": "插入排序"
+    },
+    {
+      "item": "304f5c91a29b82f3dc1b94a4e3eab020ac5452f014bb7a83d221416006d46f9b",
+      "domain": "list",
+      "operation": "",
+      "cue": "前驱定位"
+    },
+    {
+      "item": "61908ebe0616b9a804437b8ff0d1a1d7bf2955149022b1cf8aa7cf0afe80587d",
+      "domain": "list",
+      "operation": "search",
+      "cue": "有序链表查找"
+    },
+    {
+      "item": "a4ed08e292740a3d0fc830147eb357dd5662efb50022506e0cface7160e7f81b",
+      "domain": "list",
+      "operation": "sort",
+      "cue": "分段有序插入排序"
+    },
+    {
+      "item": "1ea8e87452019838f3311568743b21c65a76835a1f17aa81bb22ab5d6fecac07",
+      "domain": "queue",
+      "operation": "sequential shift",
+      "cue": "向量实现队列"
+    },
+    {
+      "item": "7a367ec00eddb312f7eca728eb8652b58b3e866bed546c237b0f3178a8c2de71",
+      "domain": "graph",
+      "operation": "adjacency matrix",
+      "cue": "矩阵遍历邻居"
+    },
+    {
+      "item": "f01199b948de400789445fd3dbfa33001ba0f4f559b23de81cfc38fe6e92c711",
+      "domain": "graph",
+      "operation": "",
+      "cue": "邻接表 BFS"
+    },
+    {
+      "item": "bf9914e32f413519eb3cf5fb0f3ee6a98be115c51c99b9432cce2c72fa003c09",
+      "domain": "graph",
+      "operation": "adjacency matrix",
+      "cue": "邻接矩阵删边"
+    },
+    {
+      "item": "92a68201ebfb8e1fd9b2e882038ddf6aa0b2ae71722e0b09ffc976e7fe3e1426",
+      "domain": "graph",
+      "operation": "adjacency matrix",
+      "cue": "邻接矩阵访问邻居"
+    },
+    {
+      "item": "1e0b792740412dbdbeb34d170121ba916a65295a78943439cd0d18f18dc53ab2",
+      "domain": "graph",
+      "operation": "adjacency matrix",
+      "cue": "邻接矩阵读取顶点"
+    },
+    {
+      "item": "6b210d77c37c32dfea72d4ce8af4b8c3e03f03d8c2efdcd109bbf99411795eeb",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "一般 BST 查找"
+    },
+    {
+      "item": "cb75bc963261e9857b440b5271689f03799ba7d5e37a3093bce878d12ec9ea5e",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "以树高计查找"
+    },
+    {
+      "item": "53022c4b14722a488f6ca46accf111ad61b4760a806fba7ba050b4900de2b17a",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "一般 BST 查找上界"
+    },
+    {
+      "item": "2c9535605f749dac7d48aa827bdbf66319d8191bf478431720c3ed773120a075",
+      "domain": "bst",
+      "operation": "BST search",
+      "cue": "AVL 查找"
+    },
+    {
+      "item": "8106d3636143cf49f67a07aa213f77c1d5b55d9397c6430d2ae19412a8213590",
+      "domain": "bst",
+      "operation": "",
+      "cue": "AVL 插入"
+    },
+    {
+      "item": "cab2d5516cca51d970f806dc1a8c2c8467b9b8b2b5d14473717f1fc04d734c91",
+      "domain": "bst",
+      "operation": "",
+      "cue": "AVL 删除"
+    },
+    {
+      "item": "cf9ef03bd504fbb0a179a8248b08ddbb3e994cbbf17466a61f89e2bd3007bfe6",
+      "domain": "btree",
+      "operation": "",
+      "cue": "B 树节点内查找"
+    },
+    {
+      "item": "b547a760fe5ee8fc48dc1f033b2c7e34b1fed0d8c544b2fde9b8483bb4813596",
+      "domain": "count",
+      "operation": "sort",
+      "cue": "计数排序取值域"
+    },
+    {
+      "item": "e45ac6520d0a8ebd1c6f2d8a266432629b2f2313fbc21be36876be3b50957ff4",
+      "domain": "count",
+      "operation": "sort",
+      "cue": "计数排序"
+    },
+    {
+      "item": "cabce6691fd0fc0b8d9fb9c4afef8d1ccbf342be105786ee19f28725a069a891",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "二叉堆插入"
+    },
+    {
+      "item": "b045d4514d5c05b4fce51cf3d86bd3baf7f681edd705b355e88dd89082f9f501",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "二叉堆删除"
+    },
+    {
+      "item": "6218470bc7145edb4e266ad5b696a17f97f5874e2c965cfcfee6d4b97fd3a4fa",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "逐项插入建堆"
+    },
+    {
+      "item": "1f4fa1906d4969f037ca975826d24cb04e4d79394f568cf0ae37e7afaf1e818d",
+      "domain": "heap",
+      "operation": "binary heap",
+      "cue": "Floyd 建堆"
+    },
+    {
+      "item": "90502fa15a7958b9f82979f0a389352dcb04d8977a7d8ad17adbb57286e5e452",
+      "domain": "heap",
+      "operation": "sort",
+      "cue": "堆排序"
+    },
+    {
+      "item": "68f2608ac5b20cac2e1359154c5b32cff8b293dbf2d62d5c214140e376ff98eb",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "蛮力匹配"
+    },
+    {
+      "item": "5d34e48d842b97998cc463001732b9ff1b411621f857e54da6dae681e212f095",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "KMP"
+    },
+    {
+      "item": "381e7bb7fe66845b61fcf1cdeef6cfb29a971c33bd7d02c6811dac070cd18181",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "KMP 查找"
+    },
+    {
+      "item": "baaf1194e14e43984a190ab761b1873e76386f367b69c12554215efd265b6ae7",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "BM 最好与最坏情形"
+    },
+    {
+      "item": "719d5f2dfd14eb77e37ea92fba4a4ea02e795cdb4a4f9d31490e8b900ae16700",
+      "domain": "string",
+      "operation": "string matching",
+      "cue": "蛮力匹配最坏情形"
+    },
+    {
+      "item": "271820a7c423e444b7fe5598e75c8e133815be8fac2375088f67c911af6cc13b",
+      "domain": "partition",
+      "operation": "sort",
+      "cue": "快速排序平均情形"
+    },
+    {
+      "item": "bb8271a1303d3cd50941f1263e9d0c9c95eefeb013ce37925487625302eeb0da",
+      "domain": "partition",
+      "operation": "",
+      "cue": "快速选择中位数"
+    },
+    {
+      "item": "8f6f95dc25d35ba7a079e994aecfd203a836a58cae596acc56f79aa2878cd97f",
+      "domain": "partition",
+      "operation": "sort",
+      "cue": "以中位数作轴点"
+    }
+  ]
+}
