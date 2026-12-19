@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduPlanBench · 质数判定讲评</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#202c30;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+main{max-width:1020px;margin:auto;padding:36px 22px}header,.spread,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{font:600 12px ui-monospace,monospace;letter-spacing:1.5px;border-bottom:1px solid #b5bfbb;padding-bottom:14px;color:#086654}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-1px;line-height:1.26;margin:25px 0 10px}h2{font-size:19px;margin:0}
+p{margin:7px 0 12px} small,.muted{color:#536466;font-size:14px}strong{color:#006351} .note{background:#f9ead4;border-left:4px solid #b56833;padding:13px 17px;margin:18px 0;color:#633919}
+section{margin-top:18px;background:#fff;border:1px solid #d7ded9;border-radius:14px;padding:21px}
+.bar{justify-content:flex-start} select,button{font:inherit;font-size:15px;min-height:40px;border-radius:8px;border:1px solid #b4c6c1;background:white;color:#143e36;padding:6px 11px} button{cursor:pointer}button:disabled{opacity:.55}#go{background:#006451;color:#fff;border-color:#006451}label{font-size:14px;color:#39504b}
+.track{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:19px 0} .tag{font:600 15px/2.3 ui-monospace,monospace;text-align:center;background:#edf1ef;border-radius:6px;color:#53645f}.hit{background:#0c705d;color:white}.next{outline:2px solid #d3913f}
+.item{border-top:1px solid #d7ded9;padding:16px 0 4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.card{background:#f3f6f3;border-radius:9px;padding:13px}.card b{display:block}.card span{font-size:14px}
+#status{font-weight:600;color:#006451}.foot{padding:18px 0;color:#546560;font-size:14px}
+@media(max-width:620px){main{padding:20px 13px}.grid{grid-template-columns:1fr}section{padding:14px}.bar{gap:9px}.track{gap:4px}.tag{font-size:13px}header{font-size:11px}}
+</style>
+<main>
+<header><span>EDUPLANBENCH / 01</span><span>V9 · 订正讲评</span></header>
+<h1>一组输入，核对两份质数判断程序</h1>
+<p>对个人和同伴的两次修订，用同一个数检查各自的修改前后稿。逐步展示修复、仍错和新错的证据，再决定下一步讲什么。</p>
+<div class="note" id="note" hidden><b>讲评后核对课堂提示</b>　原提示把 1 说成质数。1 只有一个正因数，应返回 False。教师的十项测试没有 1，不能从通过这十项推断学生已修正这一点。</div>
+<section><div class="bar">
+<label>个人修订 <select id="own"></select></label><label>同伴修订 <select id="peer"></select></label>
+<label>讲评顺序 <select id="mode"><option value="dynamic">按结果重排</option><option value="fixed">最优固定顺序，可跳题</option></select></label>
+</div><div class="track" id="track"></div>
+<div class="spread"><div id="status" aria-live="polite"></div><div class="bar"><button id="go">检查下一例</button><button id="all">查看全部步骤</button><button id="reset">重置</button></div></div>
+<p class="muted" id="policy"></p><div id="log"></div></section>
+<section><h2>如何理解差距</h2><p id="comparison"></p><p class="muted">“通过 / 未过”是原课堂记录中的测试结果。个人和同伴的搭配、讲评建议由研究程序生成。没有记录学生接受这次新讲评后的反应。</p></section>
+<div class="foot">数据来自 <a href="https://github.com/umass-ml4ed/progFeed-dataset-public">ProgFeed</a>，Heickal 与 Lan，CC BY 4.0。此页选取有错误提示的真实案例用于演示。页面在本地运行，切换修订编号可查看其他反馈分支。</div>
+</main>
+<script>
+const data=/*PAYLOAD*/, el=id=>document.getElementById(id)
+for(const [key,n] of [['own',data.own],['peer',data.peers]])for(let i=0;i<n;i++)el(key).add(new Option(String(i+1),i))
+el('own').value=data.initial
+const note={'01':['未过 → 通过','请解释这次修改修复了什么。'],'00':['未过 → 未过','请追踪仍未处理的判断条件。'],'10':['通过 → 未过','对照旧稿，找出被破坏的条件。'],'11':['通过 → 通过','保留这个例子作复核。']}
+let count=0,cur,seq
+function draw(){
+ const mode=el('mode').value
+ cur=data.cases[+el('own').value*data.peers + +el('peer').value];seq=cur[mode]
+ const done=seq.slice(0,count),finished=count===seq.length
+ el('note').hidden=!finished||cur.own!==data.initial
+ const matches=data.cases.filter(r=>done.every(j=>r.values[j]===cur.values[j]))
+ const n=new Set(matches.map(r=>r.values.join(''))).size
+ el('go').disabled=el('all').disabled=finished
+ el('track').innerHTML=data.tests.map((v,j)=>'<div class="tag '+(done.includes(j)?'hit':seq[count]===j?'next':'')+'">'+(j+1)+'</div>').join('')
+ el('status').textContent=(finished?'讲评完成':'已检查 '+count+' 例')+' · 仍相符的版本组合 '+n+' 种'
+ el('policy').textContent=(mode==='fixed'?'固定教案顺序为 '+data.order.map(x=>x+1).join(' → ')+'，每步可删题。':'每得到一组结果，就根据仍相符的版本和待举证的变化选择下一例。')+(finished?'':' 接下来查第 '+(seq[count]+1)+' 例。')
+ el('log').innerHTML=done.map((j,i)=>{
+ const x=data.tests[j],num=Number(x.inputs.match(/\d+/)[0]),reason=num===2?'2 是唯一的偶质数。':num===25?'25 等于 5 × 5，试除要包含平方根。':num===4||num===100?'大于 2 的偶数含有因数 2。':'先排除小于 2 的数，再检查到整数平方根为止。'
+ const card=(title,code)=>'<div class="card"><small>'+title+'</small><b>'+note[code][0]+'</b><span>'+note[code][1]+'</span></div>'
+ return '<div class="item"><b>第 '+(i+1)+' 步　is_prime('+num+') 应返回 '+x.result+'</b><div>'+reason+'</div><div class="grid">'+card('个人旧稿与新稿',cur.values[j].slice(0,2))+card('同伴旧稿与新稿',cur.values[j].slice(2))+'</div></div>'
+ }).join('')
+ el('comparison').textContent='当前组合下，动态讲评需要 '+cur.dynamic.length+' 例，固定教案需要 '+cur.fixed.length+' 例。这个演示面板共 '+data.own+' × '+data.peers+' 组配对，合计分别用 '+data.optimal+' 和 '+data.fixed+' 例。每次检查读取四条测试记录。'
+}
+function reset(){count=0;draw()}el('go').onclick=()=>{count++;draw()};el('all').onclick=()=>{count=seq.length;draw()};el('reset').onclick=reset
+for(let id of ['mode','own','peer'])el(id).onchange=reset
+draw()
+</script></html>
