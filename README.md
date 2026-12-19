@@ -8,6 +8,8 @@ Use the [replay experiment guide](replay/README.md) for the updated benchmark. I
 
 ## Track 1 revision pilots
 
+The [MOOCCubeX lesson planning pilot](replay/eduplan_v3/bridge/README.md) retains the original Track 1 goal IDs and prerequisite graph. It uses dated viewing records to test review and transfer assignments, including whether a fixed plan with deletions remains sufficient.
+
 The [MOOCCubeX coursework repair](replay/eduplan_v3/coursework/README.md) uses the earlier Track 1 student split, lesson graph and SQL project. It checks whether review examples actually demonstrate a distinction and tests the original bank against a fixed order. The other dataset studies below are independent explorations.
 
 [Track 1 V11](experiments/track1_v11/README.md) compares logged feedback choices and multi-week assignment sequences using ProgFeed and ASSISTments. It checks how decisions and recorded outcomes change when older coursework is hidden or summarized.
