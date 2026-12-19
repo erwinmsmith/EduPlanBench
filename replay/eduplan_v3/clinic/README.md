@@ -67,3 +67,12 @@ python3 -m eduplan_v3.clinic.audit TRANSFER REFERENCE F results/F --panel F --st
 ```
 
 Append `--cache PRIVATE_DIRECTORY` for restartable searches. The first study runs two objectives and three information settings. The follow-up runs the GSR objective with two packet types. In summary.csv filter on cohort and ALL for pooled values. The fields gsr and pr are full reviews per review and successful objectives per case appearance. The selector comparison in the follow-up is the row with bridge, gsr, cohort, ALL, selector. Examples include failures. They are for inspection after scoring only.
+
+## Feedback scope and Flash deployment
+
+The [locked protocol](scope_protocol.md) and [replication report](scope.md)
+cover three feedback interfaces, the previously unused submission windows
+and a separate nine-controller experiment. The 2,674 reviews are an
+offline sensitivity census. Only panel G was unseen for that replication.
+The Flash run uses all 425 F reviews in each view. Keep the two experiments
+and the older fixed-horizon environment separate.

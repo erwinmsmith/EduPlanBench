@@ -21,7 +21,8 @@ from ..seminar.solver import estimate
 from ..transfer.integrated import integrate
 from ..unitreview.core import rubric
 from ..unitreview.materials import guide, teaching_library
-from .core import Teacher, replay
+from .core import REPAIR, Teacher, replay
+from .remaining import GROUPS as REMAINING
 from .replication import GROUPS as FINAL
 from .solver import (
     Once,
@@ -35,7 +36,7 @@ from .solver import (
 )
 from .source import GROUPS
 
-PANELS = {**PANELS_BY_ID, "E": GROUPS, "F": FINAL}
+PANELS = {**PANELS_BY_ID, "E": GROUPS, "F": FINAL, "G": REMAINING}
 POLICIES = (*METHODS, "stack", "selector", "once", "recent", "no_history")
 CONDITIONS = ("file", "direct", "local")
 
@@ -169,12 +170,21 @@ def summaries(rows):
 def audit(
     transfer, old, new, reports, *, panel="F", jobs=1, cache=None, study="repair"
 ):
+    data = inputs(transfer, old, new, panel)
+    run_audit(data, reports, jobs=jobs, cache=cache, study=study)
+
+
+def run_audit(data, reports, *, jobs=1, cache=None, study="scope"):
     reports.mkdir(parents=True, exist_ok=True)
-    frame, tasks, labels, books, weights = inputs(transfer, old, new, panel)
+    frame, tasks, labels, books, weights = data
     spec = guide()
     out = defaultdict(list)
     out["frame"] = frame
-    conditions = CONDITIONS if study == "first" else ("bridge", "narrow")
+    conditions = {
+        "first": CONDITIONS,
+        "repair": ("bridge", "narrow"),
+        "scope": REPAIR,
+    }[study]
     objectives = (True, False) if study == "first" else (True,)
     work = {}
     index = defaultdict(list)
@@ -183,7 +193,9 @@ def audit(
         for condition in conditions:
             for joint in objectives:
                 for name, past in histories(t).items():
-                    p = problem(t.request, past, counts, condition, joint)
+                    p = problem(
+                        t.request, past, counts, condition, joint, waves=t.waves
+                    )
                     work[p, "base" if name == "full" else "adaptive"] = None
                     if name == "full":
                         work[p, "stack"] = None
@@ -232,8 +244,10 @@ def audit(
                 req = t.request
                 g = req.module.course
 
-                def restricted(past, q=req, c=condition, base=p):
-                    return limited(problem(q, past, base.counts, c, base.joint))
+                def restricted(past, q=req, c=condition, base=p, waves=t.waves):
+                    return limited(
+                        problem(q, past, base.counts, c, base.joint, waves=waves)
+                    )
 
                 logs = evaluate(
                     t,
@@ -275,7 +289,7 @@ def audit(
                     row[name + "_pr"] = hits
                     row[name + "_gsr"] = int(hits == len(log))
                     row[name + "_packet"] = len(log[0].opened)
-                    if condition in ("file", "bridge"):
+                    if study == "scope" or condition in ("file", "bridge"):
                         for step, x in enumerate(log, 1):
                             out["turns"].append(
                                 dict(
@@ -382,7 +396,9 @@ if __name__ == "__main__":
     for name in ("transfer", "old", "new", "reports"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--panel", choices=tuple(PANELS), default="F")
-    parser.add_argument("--study", choices=("first", "repair"), default="repair")
+    parser.add_argument(
+        "--study", choices=("first", "repair", "scope"), default="repair"
+    )
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--cache", type=Path)
     audit(**vars(parser.parse_args()))

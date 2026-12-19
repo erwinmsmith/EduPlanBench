@@ -30,7 +30,12 @@ def parse(obj, contract):
         return None
     if kind == "act":
         i = obj.get("id")
-        if type(i) == int and 0 <= i < contract["n"] and label("intent"):
+        if (
+            type(i) == int
+            and 0 <= i < contract["n"]
+            and ("allowed" not in contract or i in contract["allowed"])
+            and label("intent")
+        ):
             return (i, label("intent"))
         return None
     p = obj.get("plan")

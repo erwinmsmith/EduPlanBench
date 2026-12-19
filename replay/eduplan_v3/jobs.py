@@ -67,6 +67,8 @@ def request_body(user, spec, trial):
                 'Use keys "intent" (short text) and "id" (one integer from 0 to %d).'
                 % (spec["n"] - 1)
             )
+            if "allowed" in spec:
+                instruction += " Pick an available ID from " + str(spec["allowed"]) + "."
         elif k == "judge":
             instruction += (
                 'Only key "scores" with a list of exactly %d numbers from 0 to 10.'

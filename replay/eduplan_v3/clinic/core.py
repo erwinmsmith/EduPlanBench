@@ -19,11 +19,20 @@ class Case:
     prompts: tuple
 
 
+REPAIR = ("bridge", "narrow", "return")
+
+
 @lru_cache(None)
-def syllabus(req, condition="file"):
+def syllabus(req, condition="file", *, waves=()):
     """Build the same evidence packets and teaching objectives for every paper."""
-    if condition not in ("file", "direct", "local", "single", "bridge", "narrow"):
+    if condition not in ("file", "direct", "local", "single", *REPAIR):
         raise ValueError(condition)
+    if condition == "return":
+        if len(waves) != len(req.cases) or len(set(waves)) < 2:
+            raise ValueError(
+                "Need a return assignment for every case and multiple returns"
+            )
+        blocks = dict(zip(req.cases, waves, strict=True))
     goals = curriculum(req)
     ids = set(req.cases)
     if not ids or ids.intersection(req.past) or len(ids) != len(req.cases):
@@ -44,7 +53,9 @@ def syllabus(req, condition="file"):
         packet = set(
             neighborhood(goals, j, "single" if condition == "single" else "direct")
         )
-        if condition in ("bridge", "narrow"):
+        if condition == "return":
+            packet = {k for k in ids if blocks[k] == blocks[j]}
+        if condition in REPAIR:
             packet.update(upstream[j])
         if condition in ("file", "bridge"):
             # Only a direct citation opens an earlier file. Newly exposed marks
@@ -239,12 +250,12 @@ def replay(t, agent, condition, book, tags, spec):
         or any(i + 1 in req.cases for b in t.history for i, _ in b.marks)
     ):
         raise ValueError("Invalid archive")
-    menu = syllabus(req, condition)
+    menu = syllabus(req, condition, waves=t.waves if condition == "return" else ())
     lookup = {c.item: c for c in menu}
     hidden = dict(zip(req.cases, t.marks, strict=True))
     for block in t.history:
         agent.receive(block)
-    repair = condition in ("bridge", "narrow")
+    repair = condition in REPAIR
     agent.open(req, menu, repair)
     log = []
     worked = set()

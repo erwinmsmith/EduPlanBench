@@ -8,7 +8,7 @@ from subprocess import run
 
 from ..derivation.priority import project
 from ..goals.solver import METHODS, Node, Policy
-from .core import syllabus
+from .core import REPAIR, syllabus
 
 
 @dataclass(frozen=True)
@@ -54,8 +54,8 @@ class Problem:
         return m & used == need
 
 
-def problem(req, past, counts, condition, joint):
-    cases = syllabus(req, condition)
+def problem(req, past, counts, condition, joint, *, waves=()):
+    cases = syllabus(req, condition, waves=waves if condition == "return" else ())
     if len(counts) != len(cases):
         raise ValueError("Missing counts")
     old = dict(past)
@@ -69,7 +69,7 @@ def problem(req, past, counts, condition, joint):
         tuple(mask(c.sources) for c in cases),
         tuple(any(old.get(i) == 0 for i in c.earlier) for c in cases),
         joint,
-        condition in ("bridge", "narrow"),
+        condition in REPAIR,
     )
 
 
