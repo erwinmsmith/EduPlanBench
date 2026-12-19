@@ -32,19 +32,21 @@ struct State {
     int used, errors;
     N value = 0, near = 0;
     int pick = -1, local = -1;
+    array<int, K> upstream{}, downstream{};
     array<Move, K> moves;
 };
 struct Solver {
     int n, full, parents[K], batch[K], before[K], restricted = 0, flag[K], w[K][2];
-    bool joint;
+    bool joint, stack = false;
     vector<N> mass, yes, no;
-    vector<int> seen;
+    vector<int> seen, needed;
+    bool bridge = false;
     vector<State> states;
     unordered_map<int, int> ids;
     Order fixed, priority, layout;
     N incumbent;
     unordered_map<uint64_t, Entry> memo;
-    Solver() {
+    Solver(bool use_bridge) : bridge(use_bridge) {
         int objective;
         cin >> n >> objective;
         if (!cin || n < 1 || n > K || (objective != 0 && objective != 1))
@@ -58,11 +60,14 @@ struct Solver {
                 !(batch[j] & bit(j)) || parents[j] < 0 || parents[j] > full ||
                 (parents[j] & bit(j)) || flag[j] < 0 || flag[j] > 1)
                 throw invalid_argument("case");
+            if (bridge && (parents[j] & ~batch[j]))
+                throw invalid_argument("missing diagnostic evidence");
             layout.push_back(j);
         }
         mass.assign(full + 1, 1);
         yes = no = mass;
         seen.assign(full + 1, 0);
+        needed.assign(full + 1, 0);
         for (int l = 1; l <= full; l++) {
             int j = low(l), r = l ^ bit(j), den = w[j][0] + w[j][1];
             if (mass[r] > (N(-1) / (n + 1)) / den)
@@ -71,12 +76,21 @@ struct Solver {
             no[l] = no[r] * w[j][0];
             yes[l] = yes[r] * w[j][1];
             seen[l] = seen[r] | batch[j];
+            needed[l] = needed[r] | bit(j) | (bridge ? parents[j] : 0);
         }
         // Priority projections insert high-degree items first, independently of the marks.
         stable_sort(layout.begin(), layout.end(), [&](int i, int j) {
             return __builtin_popcount(batch[i]) > __builtin_popcount(batch[j]);
         });
         states.reserve(1 << n);
+    }
+    int required(int j, int errors) const {
+        if (errors & bit(j))
+            return 0;
+        int wrong = errors & parents[j];
+        if (bridge && (wrong || flag[j]))
+            return wrong;
+        return flag[j] ? 0 : parents[j];
     }
     bool valid(int u, int j, bool failed) const {
         int supplied = u & parents[j];
@@ -86,7 +100,8 @@ struct Solver {
         int v = u | bit(j), fresh = seen[v] ^ seen[u];
         for (int good = fresh;; good = (good - 1) & fresh) {
             int missed = fresh ^ good, all = errors | missed;
-            f(v, all & ~bit(j), no[missed] * yes[good], valid(u, j, all & bit(j)));
+            f(v, all & needed[full ^ v], no[missed] * yes[good],
+              (u & parents[j]) == required(j, all));
             if (!good)
                 break;
         }
@@ -132,12 +147,116 @@ struct Solver {
             auto &r = s.moves[low(l)].regret;
             r = s.value - r;
         }
+        if (joint && s.value && seen[u] == full) {
+            int left = full ^ u;
+            for (int l = left; l; l &= l - 1) {
+                int j = low(l), prior = required(j, e) & left;
+                s.upstream[j] |= prior;
+                for (int a = parents[j] & left & ~prior; a; a &= a - 1)
+                    s.upstream[low(a)] |= bit(j);
+            }
+            for (int a = left; a; a &= a - 1) {
+                int j = low(a);
+                for (int l = left; l; l &= l - 1)
+                    if (s.upstream[low(l)] & bit(j))
+                        s.upstream[low(l)] |= s.upstream[j];
+            }
+            for (int l = left; l; l &= l - 1) {
+                int j = low(l);
+                for (int a = s.upstream[j]; a; a &= a - 1)
+                    s.downstream[low(a)] |= bit(j);
+            }
+        }
         int id = states.size();
         ids.emplace(k, id);
         states.push_back(std::move(s));
         return id;
     }
+    // Joint success is a conjunction over targets, now correlated through
+    // the grades of shared ancestors. Keep the still-compatible papers.
+    N bestJoint = 0;
+    vector<N> probabilities;
+    vector<vector<int>> needs;
+    void fixedJoint(int used, const vector<int> &rows, Order &path) {
+        if (used == full) {
+            N value = 0;
+            for (int r : rows)
+                value += probabilities[r];
+            if (value > bestJoint) {
+                fixed = path;
+                bestJoint = value;
+            }
+            return;
+        }
+        for (int l = full ^ used; l; l &= l - 1) {
+            int j = low(l), shown = used & parents[j];
+            vector<int> keep;
+            N bound = 0;
+            // If a remaining target needs some other set of already worked
+            // sources, no continuation can repair that prefix.
+            int v = used | bit(j);
+            for (int r : rows) {
+                if (shown != needs[r][j])
+                    continue;
+                bool feasible = true;
+                for (int z = full ^ v; z; z &= z - 1) {
+                    int k = low(z);
+                    if (v & parents[k] & ~needs[r][k]) {
+                        feasible = false;
+                        break;
+                    }
+                }
+                if (feasible) {
+                    keep.push_back(r);
+                    bound += probabilities[r];
+                }
+            }
+            if (bound <= bestJoint)
+                continue;
+            path.push_back(j);
+            fixedJoint(v, keep, path);
+            path.pop_back();
+        }
+    }
+    N bridgeFixed() {
+        vector<vector<N>> marginal(n, vector<N>(full + 1));
+        vector<int> rows;
+        for (int r = 0; r <= full; r++) {
+            N prob = no[r] * yes[full ^ r];
+            probabilities.push_back(prob);
+            needs.emplace_back();
+            for (int j = 0; j < n; j++) {
+                int m = required(j, r);
+                needs.back().push_back(m);
+                marginal[j][m] += prob;
+            }
+            if (prob)
+                rows.push_back(r);
+        }
+        if (joint) {
+            Order path;
+            fixedJoint(0, rows, path);
+            return bestJoint;
+        }
+        vector<N> best(full + 1);
+        vector<int> pick(full + 1, -1);
+        for (int u = full - 1; u >= 0; u--) {
+            for (int l = full ^ u; l; l &= l - 1) {
+                int j = low(l);
+                N x = marginal[j][u & parents[j]] + best[u | bit(j)];
+                if (pick[u] < 0 || x > best[u]) {
+                    pick[u] = j;
+                    best[u] = x;
+                }
+            }
+        }
+        for (int u = 0; u != full; u |= bit(pick[u]))
+            fixed.push_back(pick[u]);
+        return best[0];
+    }
     N bestFixed() {
+        if (bridge)
+            return bridgeFixed();
         vector<N> best(full + 1);
         best[full] = joint;
         vector<int> choice(full + 1, -1);
@@ -160,11 +279,30 @@ struct Solver {
         if (!(restricted & bit(j)))
             return queue;
         if (queue & bit(j)) {
-            if (queue & before[j])
+            if (stack ? (left & restricted & ~(before[j] | bit(j))) : (queue & before[j]))
                 return -1;
             return (left & restricted) ^ bit(j);
         }
         return queue | (left & before[j]);
+    }
+    // With all remaining outcomes visible, perfect completion is a precedence
+    // problem. Project the transitive order onto the restricted priority.
+    bool feasible(const State &s, int queue) const {
+        int remaining = restricted & ~s.used, first = 0, second = queue;
+        for (int l = remaining; l; l &= l - 1) {
+            int j = low(l), later = remaining & ~before[j];
+            if (s.upstream[j] & later) {
+                second |= bit(j);
+                if (!stack)
+                    first |= s.upstream[j] & later;
+            }
+            if (stack && (s.downstream[j] & later))
+                first |= bit(j);
+        }
+        if (!stack)
+            for (int l = first; l; l &= l - 1)
+                first |= remaining & s.upstream[low(l)];
+        return !(first & second);
     }
     N loss(int id, int queue, N cap, bool render = false) {
         const auto &s = states[id];
@@ -173,6 +311,10 @@ struct Solver {
             return 0;
         if (!render && !queue && __builtin_popcount(left & restricted) <= 2)
             return 0;
+        if (!render && !s.value)
+            return 0;
+        if (!render && joint && seen[s.used] == full)
+            return !feasible(s, queue);
         uint64_t code = (uint64_t(id) << K) | queue;
         auto it = memo.find(code);
         if (it != memo.end())
@@ -253,7 +395,8 @@ struct Solver {
                 for (int i : priority)
                     if (rest & bit(i)) {
                         j = i;
-                        break;
+                        if (!stack || left != queue)
+                            break;
                     }
             }
             q = project(left, queue, j);
@@ -277,6 +420,35 @@ struct Solver {
         priority = fixed;
         constrain(priority);
         incumbent = loss(root, 0, s.value - f);
+        if (stack && incumbent) {
+            // A reverse topological scan can elicit failures and stack successes.
+            Order candidate{s.pick};
+            int pending = full ^ bit(s.pick);
+            while (pending) {
+                int selected = -1;
+                for (int i = 0; i < n; i++)
+                    if (pending & bit(i)) {
+                        bool child = false;
+                        for (int j = 0; j < n; j++)
+                            if ((pending & bit(j)) && (parents[j] & bit(i)))
+                                child = true;
+                        if (!child) {
+                            selected = i;
+                            break;
+                        }
+                    }
+                if (selected < 0)
+                    throw invalid_argument("cycle");
+                candidate.push_back(selected);
+                pending ^= bit(selected);
+            }
+            constrain(candidate);
+            N d = loss(root, 0, incumbent - 1);
+            if (d < incumbent) {
+                incumbent = d;
+                priority = candidate;
+            }
+        }
         enumerate(root, {});
         constrain(priority);
         if (loss(root, 0, incumbent, true) != incumbent)
@@ -296,9 +468,14 @@ struct Solver {
     }
 };
 int main(int argc, char **argv) {
-    bool partial = argc == 2 && string(argv[1]) == "--adaptive";
-    if (argc != 1 && !partial)
+    bool bridge = argc == 2 && string(argv[1]).find("--bridge") == 0;
+    bool partial = argc == 2 && (string(argv[1]) == "--adaptive" ||
+                                 string(argv[1]) == "--bridge-adaptive");
+    bool lifo =
+        argc == 2 && (string(argv[1]) == "--stack" || string(argv[1]) == "--bridge-stack");
+    if (argc != 1 && !partial && !lifo && string(argv[1]) != "--bridge")
         return 2;
-    Solver s;
+    Solver s(bridge);
+    s.stack = lifo;
     s.run(partial);
 }

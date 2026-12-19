@@ -51,7 +51,14 @@ def complete(chunk, decode=json.loads):
 
 
 def collect(
-    chunks, seen, decode=json.loads, *, replication=False, registered=None, custom=None
+    chunks,
+    seen,
+    decode=json.loads,
+    *,
+    replication=False,
+    registered=None,
+    custom=None,
+    window_count=128,
 ):
     panels = REPLICA if replication else PANELS
 
@@ -87,7 +94,7 @@ def collect(
                 continue
             roster[user] = (cohort, len(samples[cohort]))
             samples[cohort].append(log)
-    if len(receipts) != 128:
+    if len(receipts) != window_count:
         raise ValueError("Missing window")
     return roster, samples, receipts
 
