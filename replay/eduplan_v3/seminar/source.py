@@ -50,14 +50,22 @@ def complete(chunk, decode=json.loads):
         last = user, tuple(rows)
 
 
-def collect(chunks, seen, decode=json.loads, *, replication=False, registered=None):
+def collect(
+    chunks, seen, decode=json.loads, *, replication=False, registered=None, custom=None
+):
     panels = REPLICA if replication else PANELS
+
+    def bounds(i):
+        return interval(i, replication)
+
+    if custom is not None:
+        panels, bounds = custom
     encountered = set()
     roster = {}
     samples = {name: [] for name in panels}
     receipts = []
     for i, chunk in enumerate(chunks):
-        a, b = interval(i, replication)
+        a, b = bounds(i)
         if len(chunk) != b - a + 1:
             raise ValueError("Wrong byte range")
         receipts.append(hashlib.sha256(chunk).hexdigest())
