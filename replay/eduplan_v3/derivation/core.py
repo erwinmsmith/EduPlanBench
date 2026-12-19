@@ -128,6 +128,13 @@ class Graph:
             if all(i in idx or i in self.old for i in r.parents):
                 self.forward[j].append((mask, r))
 
+        # Optional, named comparisons can be asked after an error. They
+        # are never forward prerequisites or a source of enrollment evidence.
+        self.contrasts = [{} for _ in self.ids]
+        for r in getattr(request.module, "contrasts", ()):
+            if r.child in idx and r.parents[0] in idx:
+                self.contrasts[idx[r.child]][idx[r.parents[0]]] = r
+
     def bridge(self, passed, failed, focus, j):
         for mask, rule in self.forward[j]:
             if mask & passed == mask and (
@@ -139,6 +146,11 @@ class Graph:
                 1 << k
             ) and j in edges:
                 return "trace", edges[j]
+        for k, edges in enumerate(self.contrasts):
+            if (failed if self.mode == "all" else focus & failed) & (
+                1 << k
+            ) and j in edges:
+                return "contrast", edges[j]
         return "introduce", None
 
     def eligible(self, passed, failed, focus):

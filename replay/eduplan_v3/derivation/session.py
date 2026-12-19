@@ -122,6 +122,14 @@ def replay(task, teacher, book, tags, guide, mode="thread"):
                 continue
             if (f if mode == "all" else focus & f) & (1 << req.cases.index(r.child)):
                 legal.append(prompt(req, tags, guide, move.case, "trace", r))
+        for r in getattr(req.module, "contrasts", ()):
+            if (
+                r.parents == (move.case,)
+                and r.child in req.cases
+                and (f if mode == "all" else focus & f)
+                & (1 << req.cases.index(r.child))
+            ):
+                legal.append(prompt(req, tags, guide, move.case, "contrast", r))
         if move not in legal:
             raise ValueError("Unsupported derivation or prompt")
         y = truth.pop(move.case)
