@@ -6,6 +6,10 @@ EduPlanBench is a Python benchmark for long-horizon agentic learning planning. I
 
 Use the [replay experiment guide](replay/README.md) for the updated benchmark. It includes nine executable controllers, four rule baselines, task builders, a paired budget sweep and offline trajectory verification. Replay uses T1 for prerequisite planning, T2 for dialogue reconstruction and T3 for response replay. Its scores and task banks are separate from the original simulator.
 
+## Track 1 revision pilot
+
+The [Track 1 V8 pilot](experiments/track1_v8/README.md) replays student revisions and compares adaptive follow-up questions with fixed lesson orders that can skip redundant examples. It runs locally from two pinned public data sources. The pilot is separate from the replay leaderboard and does not require an LLM key.
+
 ## Original simulator edition
 
 The commands, dataset sizes, track numbering and supplementary material below describe the original simulator. It supports three tracks:

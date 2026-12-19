@@ -1,0 +1,9 @@
+# Keep course records, student traces and generated results out of Git.
+runs/
+lib/
+*.json
+*.jsonl
+*.csv
+*.gz
+*.zip
+*.log
