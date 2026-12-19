@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>条件实验室 · EduPlanBench</title>
+<style>
+:root{--ink:#162f38;--green:#006554;--line:#cbdad7;--slate:#47636a}
+*{box-sizing:border-box}body{background:#f4f6f2;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC",sans-serif;margin:0}
+main{max-width:918px;margin:auto;padding:32px 20px 52px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-.02em;line-height:1.35}h2{font-size:22px}
+header,.spread,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:26px;color:var(--green);letter-spacing:1.5px;font:600 13px ui-monospace,monospace}
+small,.dim,footer{font-size:14px;color:var(--slate)}section{padding:24px;border-radius:16px;background:#fff;border:1px solid var(--line);margin:16px 0}
+.rail{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:20px 0}.phase{padding:12px;border-top:4px solid var(--line);color:var(--slate)}.on{border-color:var(--green);color:var(--green);font-weight:700}
+.note{padding:16px;background:#e6f2ee;border-radius:10px;margin:15px 0}.hint{background:#fff1d8;border-left:4px solid #bb752a;border-radius:4px;padding:14px;margin:12px 0}
+pre{white-space:pre-wrap;font:15px/1.9 ui-monospace,monospace;background:#173e47;color:#fff;border-radius:10px;padding:19px;overflow-wrap:anywhere}
+.inputs,.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.inputs div{background:#f1f5f3;border-radius:10px;padding:13px}.inputs b{display:block;font-size:21px}
+.answers{grid-template-columns:repeat(2,1fr)}button{font:inherit;cursor:pointer;padding:11px 18px;color:var(--green);border:1px solid var(--line);border-radius:10px;background:white}
+button:hover{border-color:var(--green);background:#eff8f5}button:focus-visible{outline:3px solid #df8e2e}button.primary{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{opacity:.48;cursor:default}.option{text-align:left;font-weight:600} .selected,.selected:hover{background:#d5ede6;border-color:var(--green)}
+footer{margin-top:20px}footer button{font-size:14px;padding:7px 12px} .nowrap{white-space:nowrap}ul{padding-left:22px;margin-bottom:6px}
+@media(max-width:550px){main{padding:20px 12px}section{padding:16px}.answers{grid-template-columns:1fr}.phase{font-size:14px;padding:6px}.inputs div{padding:9px;font-size:14px}.inputs b{font-size:18px}pre{font-size:14px}header{font-size:12px}}
+</style>
+<main>
+<header><span>EDUPLANBENCH / 01</span><span>条件实验室</span></header>
+<div id="app"></div>
+<footer><span id="save">所有记录只保存在本设备的浏览器</span><button id="export">导出本地学习记录</button></footer>
+</main>
+<script>
+'use strict';
+const key='eduplanbench-studio-1';
+const app=document.getElementById('app'), saveText=document.getElementById('save');
+const names=['初测','对照讲评','独立迁移'];
+const contexts=[['课程申请','测验成绩','已交作业','补交获批'],['实验室准入','培训分数','完成实操','获得豁免'],['课程结业','总评成绩','通过项目','通过答辩']];
+const all=[0,1,2,3,4,5,6,7], labels=['不满足','满足'];
+let state=null,choice=null;
+try{state=JSON.parse(localStorage.getItem(key));}catch(e){}
+function record(kind,fields={}){
+ state.events.push({n:state.events.length,kind,time:new Date().toISOString(),visit:state.visit,phase:state.phase,...fields});
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));saveText.textContent='已保存在本设备 · 可关闭后继续'}
+ catch(e){saveText.textContent='此浏览器不能持久保存，请在关闭前导出记录'}
+}
+function start(){
+ const r=crypto.getRandomValues(new Uint32Array(5));
+ state={version:1,participant:Array.from(r.slice(1)).map(n=>n.toString(16).padStart(8,'0')).join(''),
+   arm:r[0]%4,visit:0,phase:0,events:[],stage:'welcome'};
+ record('consent');begin(0)
+}
+function question(j){
+ // The same logical row is transferred to a new context and new input.
+ const [topic,a,b,c]=contexts[state.phase],threshold=60+3*state.visit+state.phase;
+ const gap=state.phase+1;
+ const x=threshold+((j&4)?(j%2)*gap:-(1+(j%2)*gap)),right=!!(j&3),left=x>=threshold;
+ return {j,topic,a,b,c,x,threshold,y:!!(j&2),z:!!(j&1),correct:2*(+left)+(+right)}
+}
+function result(k){return k===3?'选中':'不选中'}
+function describe(v){return '左'+labels[v>>1]+' · 右'+labels[v&1]+' → '+result(v)}
+function evidence(j){
+ const rows=state.events.filter(x=>x.kind==='answer'&&x.j===j&&x.visit<state.visit);
+ return state.arm&1?rows:rows.slice(-1)
+}
+function compile(){
+ // All eight rows were observed in the pretest. The empirical fraction
+ // below is only used to choose examples, never to generate an answer.
+ const p=all.map(j=>{const a=evidence(j);if(!a.length)throw Error('Missing pretest');return a.filter(x=>x.ok).length/a.length});
+ const walk=(q,hit)=>q.reduce(([val,prob],j)=>[val+prob,prob*(hit?p[j]:1-p[j])],[0,1])[0];
+ let best=Infinity,plan;
+ for(const j of all){
+  const a=all.filter(x=>x!==j),lo=[...a].sort((x,y)=>p[x]-p[y]),hi=[...a].sort((x,y)=>p[y]-p[x]);
+  const v=1+p[j]*walk(lo,true)+(1-p[j])*walk(hi,false);
+  if(v<best){best=v;plan=[[j,...hi],[j,...lo]]}
+ }
+ const cache=new Map();
+ function fixed(left){
+  if(!left.length)return [0,[]];
+  const id=left.join(',');
+  if(cache.has(id))return cache.get(id);
+  const asked=all.filter(j=>!left.includes(j));
+  const cost=!asked.length?1:asked.reduce((r,j)=>r*p[j],1)+asked.reduce((r,j)=>r*(1-p[j]),1);
+  let value=Infinity,order;
+  for(const j of left){const [v,tail]=fixed(left.filter(x=>x!==j));if(v<value){value=v;order=[j,...tail]}}
+  const pair=[cost+value,order];cache.set(id,pair);return pair
+ }
+ const order=fixed(all)[1];
+ return {p,paths:(state.arm&2)?plan:[order,order]}
+}
+function shuffle(){
+ const a=[...all];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*(i+1));
+  [a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+function begin(phase){
+ if(phase===1)state.visit++;
+ state.phase=phase;state.stage='ask';state.work=[];state.revisions=[];state.position=0;
+ const fresh=shuffle();state.plan=phase===1?compile():{paths:[fresh,fresh]};
+ record('start',{plan:state.plan});promptNext()
+}
+function promptNext(){
+ const branch=state.work.length?Number(state.work[0].ok):0;
+ state.q=question(state.plan.paths[branch][state.work.length]);state.stage='ask';
+ record('present',{question:state.q});save();render()
+}
+function submit(){
+ if(choice===null)return;
+ const q=state.q,ok=choice===q.correct,retry=state.stage==='revise';
+ const row={j:q.j,choice,ok,retry,correct:q.correct};record('answer',row);
+ if(retry){
+  state.revisions.push(row);state.stage='explain';record('explain',{j:q.j,text:explanation(q)});save();render();return
+ }
+ state.work.push(row);
+ const stop=state.work.length===8||(state.phase===1&&new Set(state.work.map(r=>r.ok)).size===2);
+ if(!stop){promptNext();return}
+ record('end',{count:state.work.length,success:state.work.filter(r=>r.ok).length});
+ state.queue=state.work.filter(r=>!r.ok);state.position=0;
+ beginReview()
+}
+function explanation(q){
+ return (state.phase===2?'NOT（小于）等价于大于等于。':'')+q.x+' '+(q.x>=q.threshold?'≥':'<')+' '+q.threshold+'，左边'+labels[q.correct>>1]+'。右边两个条件中'+(q.y||q.z?'至少一个成立':'没有一个成立')+'。两个组都满足时才选中，因此这条记录应当'+result(q.correct)+'。'
+}
+function beginReview(){
+ if(state.position>=state.queue.length){state.stage='done';record('finish');save();render();return}
+ const error=state.queue[state.position],q=question(error.j);
+ state.q=q;state.stage='revise';
+ const prior=evidence(q.j),bad=prior.findIndex(x=>!x.ok);
+ const returned=bad>=0&&prior.slice(bad+1).some(x=>x.ok);
+ const type=returned?'reopen':bad>=0?'continue':prior.length?'contrast':'introduce';
+ const first=prior.find(x=>!x.ok);
+ const focus=(error.choice>>1)!==(q.correct>>1)?(state.phase===2?'先计算小于条件，再用 NOT 把判断反过来。':'检查大于等于中的等号，比较分值和门槛。'):'先单独计算括号里的 OR，只需要一个条件成立。';
+ const lead={introduce:'先把整条规则拆成左右两组。',contrast:'你上次做对了相同结构的题，比较一下这次的数值和条件。',continue:'这个结构之前也做错过。先逐项计算，再合并判断。',reopen:'你曾经改对过这种题。回想当时修正的那一步。'}[type];
+ state.hint=lead+(first?' 当时你选了“'+describe(first.choice)+'”。':'')+' '+focus;
+ record('intervention',{j:q.j,action:type,text:state.hint,previous:prior.map(e=>e.n),firstChoice:error.choice});
+ save();render()
+}
+function render(){
+ choice=null;
+ if(!state){
+ app.innerHTML='<h1>学会判断一条 SQL 条件</h1><p>一条筛选规则里同时有 AND 和 OR，怎样判断一条记录能否入选？</p><section><h2>从判断到独立应用</h2><p>先完成八个判断，再订正错题。之后可以随时返回做对照讲评和新情境测试。页面会保留实际间隔，不把同日练习计作隔周复习。</p><div class="note">本地研究原型会随机选用一种讲评方法，记录选项、时间、提示、修改和新题成绩。数据只存放在这个浏览器，不收集姓名、联系方式或设备信息。可随时关闭，导出文件仅由你自己保管。</div><label><input id="consent" type="checkbox"> 我愿意在本机试做并保存练习记录</label><p></p><button class="primary" disabled id="start">开始初测</button></section>';
+ document.getElementById('consent').onchange=e=>document.getElementById('start').disabled=!e.target.checked;
+ document.getElementById('start').onclick=start;return
+ }
+ const phase=state.phase;
+ let view='<h1>判断左右两组条件</h1><div class="rail">'+names.map((n,i)=>'<div class="phase '+(i===phase?'on':'')+'">0'+(i+1)+'　'+n+'</div>').join('')+'</div>';
+ if(state.stage==='done'){
+  const next=phase===1?2:1;
+  const n=state.work.filter(x=>x.ok).length;
+  view+='<section><h2>'+names[phase]+'完成</h2><p>首次作答正确 '+n+' / '+state.work.length+'　订正正确 '+state.revisions.filter(x=>x.ok).length+' / '+state.revisions.length+'</p><div class="note">'+(phase===1?'接下来更换应用情境，独立作答期间没有提示。':'可以现在继续，也可以隔一段时间返回。请在同一浏览器、同一文件位置打开。')+'</div><button id="next" class="primary">'+(next===2?'开始独立迁移':'进入对照讲评')+'</button></section>';
+  app.innerHTML=view;document.getElementById('next').onclick=()=>begin(next);return
+ }
+ const q=state.q,explain=state.stage==='explain',retry=state.stage==='revise';
+ view+='<section><div class="spread"><h2>'+q.topic+'</h2><small>'+(state.stage==='ask'?'第 '+(1+state.work.length)+' 题'+(phase!==1?' / 8':' · 根据作答安排后续'):'订正 '+(state.position+1)+' / '+state.queue.length)+'</small></div>';
+ const left=phase===2?'NOT ('+q.a+' &lt; '+q.threshold+')':q.a+' &gt;= '+q.threshold;
+ view+='<pre>WHERE '+left+'\n  AND ('+q.b+' OR '+q.c+')</pre><div class="inputs"><div>'+q.a+'<b>'+q.x+'</b></div><div>'+q.b+'<b>'+(q.y?'是':'否')+'</b></div><div>'+q.c+'<b>'+(q.z?'是':'否')+'</b></div></div>';
+ if(explain)view+='<div class="note"><b>'+(state.revisions.at(-1).ok?'订正正确':'再看一下判断过程')+'</b><br>'+explanation(q)+'</div><button class="primary" id="continue">继续</button>';
+ else{
+ if(retry)view+='<div class="hint"><b>讲评提示</b><br>你刚才选了“'+describe(state.queue[state.position].choice)+'”。'+state.hint+'</div>';
+ view+='<p>左边是分值比较，右边是括号内的条件。选出两组判断和最终结果。</p><div class="answers">'+[0,1,2,3].map(i=>'<button class="option" data-i="'+i+'">'+describe(i)+'</button>').join('')+'</div><button disabled class="primary" id="submit">'+(retry?'提交订正':'提交选择')+'</button>'}
+ app.innerHTML=view+'</section>';
+ if(explain)document.getElementById('continue').onclick=()=>{state.position++;beginReview()};
+ else {const button=document.getElementById('submit');document.querySelectorAll('.option').forEach(el=>el.onclick=()=>{choice=+el.dataset.i;button.disabled=false;document.querySelectorAll('.option').forEach(x=>x.classList.toggle('selected',x===el))});button.onclick=submit}
+}
+document.getElementById('export').onclick=()=>{
+ if(!state)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='eduplan-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+render()
+</script></html>

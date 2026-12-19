@@ -8,6 +8,8 @@ Use the [replay experiment guide](replay/README.md) for the updated benchmark. I
 
 ## Track 1 revision pilots
 
+[Track 1 V10](experiments/track1_v10/README.md) adds a forward replay on separate installation cohorts and a local SQL teaching exercise that records feedback, revisions and unassisted transfer. The replay uses archived marks. The local exercise is a separate data-collection prototype.
+
 The [V9 paired review experiment](experiments/track1_v9/README.md) uses recorded revisions to plan a joint debugging lesson. It tests personal notes, archive retrieval and conditional follow-ups against exact fixed-order controls. It includes a local interactive example and a separate check on previously unseen submissions.
 
 The [Track 1 V8 pilot](experiments/track1_v8/README.md) replays student revisions and compares adaptive follow-up questions with fixed lesson orders that can skip redundant examples. It runs locally from two pinned public data sources. The pilot is separate from the replay leaderboard and does not require an LLM key.
