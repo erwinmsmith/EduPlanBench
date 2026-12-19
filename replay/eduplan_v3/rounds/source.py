@@ -33,8 +33,10 @@ def manifest():
     return prior
 
 
-def build(root, transfer, folder):
-    generate(root, transfer, folder, manifest=manifest())
+def build(root, transfer, folder, *, samples=None):
+    generate(
+        root, transfer, folder, manifest=manifest() if samples is None else samples
+    )
     catalog = load(transfer, "catalog")
     index_forms(root, catalog, folder, raw(root / "entities/problem.json"))
     ids = videos(root, bank())[0]

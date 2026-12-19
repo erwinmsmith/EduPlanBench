@@ -44,3 +44,5 @@ Greedy opens the item most likely to contrast with the current grade. In pair mo
 ## Outcome
 
 Across 106 learners with 484 chapters in four new groups, the two fitted marginal policies gave 514.07 fixed and 541.37 adaptive live contrasts. The greedy feedback rule tied the full planner in each group. The independent-pair check in gamma and delta produced 206.18 fixed and 209.90 adaptive, with only three learners gaining. The extended roster supplied all cases. The direct panel produced none. These results support responsiveness in this protocol. Completion alone, general planning superiority and student learning gains remain unestablished.
+
+See also the [cross-assignment prerequisite exam](../derivation/README.md) for a separate test of contingent lesson design.
