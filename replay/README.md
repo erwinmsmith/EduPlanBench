@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [Track 1 assignment-history pilot](eduplan_v3/offering/README.md) checks MOOCCubeX course enrollment, separates exact IDs from equivalent complete assignments, and tests history use and prospective replanning across independent assessment batches.
+
 The [Track 1 teaching and assessment pilot](eduplan_v3/transfer/README.md) separates worked examples from independent follow-up evidence in MOOCCubeX. It audits irrevocable decisions, alternative real feedback, whole-course history and the strongest compatible fixed priorities. The original task bank remains unchanged.
 
 The [course-graph Track 1 pilot](eduplan_v3/curriculum/README.md) builds alternative review paths from MOOCCubeX chapters, assignments and timed lectures. It replays real submissions, checks when prior teaching decisions must change, and tests fixed orders with full history and repeated passes. The original 300-target panel and new course destinations are reported separately.
