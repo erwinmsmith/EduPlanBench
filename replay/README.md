@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [longitudinal Track 1 pilot](eduplan_v3/longitudinal/README.md) constructs matched reviews from actual MOOCCubeX assignments. It tests which past results a teacher must retain, whether a fixed lesson catalog suffices and whether changing the order of evidence requests saves work.
+
 The [Track 1 assignment-history pilot](eduplan_v3/offering/README.md) checks MOOCCubeX course enrollment, separates exact IDs from equivalent complete assignments, and tests history use and prospective replanning across independent assessment batches.
 
 The [Track 1 teaching and assessment pilot](eduplan_v3/transfer/README.md) separates worked examples from independent follow-up evidence in MOOCCubeX. It audits irrevocable decisions, alternative real feedback, whole-course history and the strongest compatible fixed priorities. The original task bank remains unchanged.

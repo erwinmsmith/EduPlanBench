@@ -57,10 +57,10 @@ def profiles(path, lookup):
     return result
 
 
-def sample_logs(root, frame):
+def sample_logs(root, frame, *, manifest=None):
     lookup = {}
     samples = {}
-    for k, spec in panels().items():
+    for k, spec in (panels() if manifest is None else manifest).items():
         rows = {}
         for raw in blocks(root / "relations/user-video.json", spec["video"]):
             for line in raw.splitlines()[1:-1]:
@@ -375,7 +375,7 @@ def build(root, folder, data, samples, rosters, items):
         save(folder, k, part)
 
 
-def generate(root, catalog, folder):
+def generate(root, catalog, folder, *, manifest=None):
     from ..bridge.source import bank
     from ..pathway.source import catalog as original_index
 
@@ -386,7 +386,9 @@ def generate(root, catalog, folder):
         root / "relations/exercise-problem.txt", EXTRA["relations/exercise-problem.txt"]
     )
     check(root / "entities/problem.json", PROBLEMS)
-    samples, rosters = sample_logs(root, original_index(root, bank())[0])
+    samples, rosters = sample_logs(
+        root, original_index(root, bank())[0], manifest=manifest
+    )
     build(
         root,
         folder,
