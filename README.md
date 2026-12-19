@@ -8,6 +8,8 @@ Use the [replay experiment guide](replay/README.md) for the updated benchmark. I
 
 ## Track 1 revision pilots
 
+The [MOOCCubeX coursework repair](replay/eduplan_v3/coursework/README.md) uses the earlier Track 1 student split, lesson graph and SQL project. It checks whether review examples actually demonstrate a distinction and tests the original bank against a fixed order. The other dataset studies below are independent explorations.
+
 [Track 1 V11](experiments/track1_v11/README.md) compares logged feedback choices and multi-week assignment sequences using ProgFeed and ASSISTments. It checks how decisions and recorded outcomes change when older coursework is hidden or summarized.
 
 [Track 1 V10](experiments/track1_v10/README.md) adds a forward replay on separate installation cohorts and a local SQL teaching exercise that records feedback, revisions and unassisted transfer. The replay uses archived marks. The local exercise is a separate data-collection prototype.

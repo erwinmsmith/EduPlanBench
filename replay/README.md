@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+For the original MOOCCubeX course and task bank, see the [Track 1 coursework repair](eduplan_v3/coursework/README.md). It checks executable review materials against V7 student work and audits the unchanged T1 bank with a fixed prerequisite plan. This diagnostic is separate from the published scores.
+
 This directory contains a standalone experiment entry point. Run commands from `replay/`. The legacy simulator and its CLI remain available one level up. The two editions use different tasks, track numbering and scores. Never pool results across editions.
 
 ## Reproduction
