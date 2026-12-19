@@ -23,3 +23,11 @@ Use exact integer expectations. Course order resolves tied optimal actions. The 
 ## Reporting
 
 A consistent out-of-sample direction requires strictly positive paired totals versus optimal postponement in each of the four new samples. Separately report the immediate comparison, per-seminar changes, the sign counts by learner and minimum difference after removing any one learner. A pooled positive difference alone is insufficient. Include a two-sided paired sign test as a descriptive check. Show the number of agendas on which the fitted optimal FIFO value equals the full value. Empirical directional agreement and strict structural separation are different claims. No full run, synthetic learner, LLM service, or edits to the main paper tables.
+
+## Independent replication freeze
+
+The first four panels gave +4, −4, +3 and +7 against optimal FIFO. Treat these panels as development from here on. In exploratory analysis on them, estimating item marginals from prior students who submitted the entire current menu gave +14, +3, +4 and +14. Requiring compatible prior chronology as well gave +12, −1, +4 and +9. Do not use those exploratory differences as validation.
+
+Keep the eight agendas, eligibility, outcomes, optimizers and reporting rule above. For replication, fit the marginals on all learners in the original 22 video cohorts with observed marks for every current item in that course. Other submitted items are allowed. No matching on marks. If no such donor exists use the original pooled item counts for the entire menu, and report how often this happens. Apply the same estimator to all controllers. Also report the unchanged pooled estimator on exactly these students as a control. The first submission panels supply no training marks.
+
+Use another four panels (birch, pine, fir, willow) from the same strata, shifting every window by +32 MiB. Remove prior students including all first-window participants. Apply the same four-positive-panels rule on these new students. No further selection by results. The separate error-followup measure is secondary. This specification precedes scoring the replication windows.
