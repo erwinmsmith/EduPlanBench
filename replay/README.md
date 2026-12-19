@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [personalized Track 1 portfolio pilot](eduplan_v3/portfolio/README.md) checks individual history, use of same-course assessment topics and changes to still-legal teaching plans. It includes competing fixed priorities, exact replay checks and integrated lessons that can reuse material.
+
 The [MOOCCubeX Track 1 planning pilot](eduplan_v3/bridge/README.md) adds a generator for dated playback evidence and a final lesson that must remain usable after new observations. It includes fixed schedules, memory ablations and exact checks for scheduling conflicts. The archived runner and bank stay reproducible.
 
 For the original MOOCCubeX course and task bank, see the [Track 1 coursework repair](eduplan_v3/coursework/README.md). It checks executable review materials against V7 student work and audits the unchanged T1 bank with a fixed prerequisite plan. This diagnostic is separate from the published scores.

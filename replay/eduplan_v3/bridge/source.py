@@ -101,10 +101,10 @@ def read_videos(path, concepts):
                 yield record["ccid"], record
 
 
-def samples(path, split, videos):
+def samples(path, split, videos, *, blocks=None):
     # Discard both partial edge records. Never store names, user IDs or raw rows.
     with path.open("rb") as f:
-        for a, b, expected in RANGES[split]:
+        for a, b, expected in (RANGES[split] if blocks is None else blocks):
             f.seek(a)
             blob = f.read(b - a + 1)
             if hashlib.sha256(blob).hexdigest() != expected:
