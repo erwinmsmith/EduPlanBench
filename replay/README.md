@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [Track 1 sequential comparison pilot](eduplan_v3/rounds/README.md) tests whole-chapter teaching with conditional skipping, deferral, greedy feedback, independent pairs and fitted planning on four held-out MOOCCubeX groups.
+
 The [Track 1 chapter and rolling review pilot](eduplan_v3/unitreview/README.md) recovers repeated MOOCCubeX assignment placements and tests long-term memory, one-pass deletion, adaptive review and lecture-specific follow-up in two data structures courses.
 
 The [Track 1 active review pilot](eduplan_v3/conference/README.md) tests whether earlier work changes the first teaching decision and whether new evidence changes subsequent choices. It includes exact one-pass deletion controls and a separate audit of logged MOOCCubeX playback.
