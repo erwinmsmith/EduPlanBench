@@ -15,8 +15,11 @@ int bit(int j) { return 1 << j; }
 int low(int x) { return __builtin_ctz(x); }
 string digits(N v) { return (v >= 10 ? digits(v / 10) : "") + char('0' + v % 10); }
 struct State {
-    int left, passed, open;
-    Key key() const { return Key(left) | (Key(passed) << K) | (Key(open) << (2 * K)); }
+    int left, passed, open, paired = 0;
+    Key key() const {
+        return Key(left) | (Key(passed) << K) | (Key(open) << (2 * K)) |
+               (Key(paired) << (3 * K));
+    }
 };
 struct Action {
     int item, source; // zero for introduction, 1..n for live questions, HISTORY for archives
@@ -31,7 +34,8 @@ struct Entry {
     Action pick;
 };
 struct Search {
-    int loose = 0;
+    bool loose = false, scripted = false, synthesis = false;
+    int pairs[1 << K] = {}, partners[K] = {};
     int n, full, w[K][2], reverse[K] = {}, future[K] = {}, prior[K] = {}, roots = 0;
     vector<int> rules[K];
     vector<N> product;
@@ -41,8 +45,12 @@ struct Search {
     Order priority;
     N incumbent;
     Search() {
-        cin >> n >> loose;
-        if (!cin || n < 1 || n > K)
+        int mode;
+        cin >> n >> mode;
+        loose = (mode == 1);
+        scripted = (mode == 2 || mode == 4);
+        synthesis = mode >= 3;
+        if (!cin || n < 1 || n > K || mode < 0 || mode > 4)
             throw invalid_argument("agenda");
         full = bit(n) - 1;
         for (int i = 0; i < n; i++) {
@@ -63,6 +71,20 @@ struct Search {
                     future[low(l)] |= bit(i);
             }
         }
+        if (synthesis) {
+            int count = 0;
+            for (int i = 0; i < n; i++)
+                for (int m : rules[i])
+                    if (__builtin_popcount(m) == 2 && !pairs[m]) {
+                        if (count >= K)
+                            throw invalid_argument("pair count");
+                        pairs[m] = bit(count++);
+                        for (int l = m; l; l &= l - 1)
+                            partners[low(l)] |= m ^ bit(low(l));
+                    }
+            for (int i = 0; i < n; i++)
+                future[i] |= partners[i];
+        }
         product.assign(full + 1, 1);
         for (int l = 1; l <= full; l++) {
             int j = low(l), den = w[j][0] + w[j][1];
@@ -75,16 +97,29 @@ struct Search {
     State start() const { return {full, 0, 0}; }
     int sources(State s, int j) const {
         int result = 0;
+        // A comparison produces a new paired record. An archived question
+        // no longer dominates such a move. Test a comparison-first script too.
+        int compare = partners[j] & s.open & s.passed;
+        if (scripted && compare)
+            return bit(1 + low(compare));
         // A direct use of the archive gives the same credit and leaves every
         // live question open, weakly dominating all other ways to ask j.
         if (roots & bit(j))
-            return bit(HISTORY);
+            return bit(HISTORY) | (compare << 1);
+        result = compare;
         for (int x : rules[j])
-            if ((x & s.passed) == x)
+            if ((x & s.passed) == x && (!pairs[x] || (s.paired & pairs[x]))) {
                 result |= x & s.open;
+                if (scripted && result)
+                    return bit(1 + low(result));
+            }
         for (int l = s.open & ~s.passed; l; l &= l - 1)
             if (reverse[low(l)] & bit(j))
                 result |= bit(low(l));
+        // For the post hoc script control the curriculum's first applicable
+        // question is binding. Ordering and deferral are still reoptimized.
+        if (scripted)
+            return result ? bit(1 + low(result)) : 1;
         // Independent introductions are legal even if a link is possible.
         return (result << 1) | 1;
     }
@@ -92,6 +127,8 @@ struct Search {
         int j = a.item;
         if (a.source && a.source != HISTORY)
             s.open &= ~bit(a.source - 1);
+        if (y && a.source && a.source != HISTORY && (s.passed & bit(a.source - 1)))
+            s.paired |= pairs[bit(j) | bit(a.source - 1)];
         s.left ^= bit(j);
         s.passed |= y << j;
         // An unsolicited correct example may support an AND clause but
@@ -102,7 +139,8 @@ struct Search {
         // Discard only open prompts with no possible unused destination.
         for (int l = s.open; l; l &= l - 1) {
             int i = low(l);
-            if (!((s.passed & bit(i) ? future[i] : reverse[i]) & s.left & ~roots))
+            if (!((s.passed & bit(i) ? future[i] : reverse[i]) & s.left &
+                  (synthesis ? full : ~roots)))
                 s.open ^= bit(i);
         }
         return s;

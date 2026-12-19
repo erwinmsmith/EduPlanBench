@@ -1,0 +1,35 @@
+# Track 1 · Persistent evidence across a personal teaching review
+
+An optional successor to [the seminar pilot](../seminar/README.md). The original tasks and paper scores are unchanged. The [frozen comparison](protocol.md) uses the same eight agendas, course-specific AND rules and enrolled, equivalent-form MOOCCubeX matches. A and B were used in development. C contains complete runs from a third set of disjoint submission windows. Only the older 22 video cohorts provide marks for planning. Direct ID matching still produced zero eligible tasks. The exact offering is unknown.
+
+## Teacher API
+
+Construct a task with seminar.core.project. Give a fresh controller the earlier returns through receive and then only the public request through open. Its propose method returns a Question with a primary live case number or None and a fully worded Move. The evaluator validates the action before revealing the Result to observe. Use handoff.core.replay to keep the true Task inside the evaluator. Each student-seminar has its own ledger. These are review stages over previously submitted work. Discussion order can differ from original submission order.
+
+* A correct application of an earlier rule creates a confirmed example that can anchor an onward question. A failed case makes its named contrast and prerequisite probes available. A plain correct introduction is still evidence for supplementary premises. It cannot establish a successful transfer question that was never issued.
+* The assessed product consists of separate lines of inquiry. A response is the next step in at most one line. Following up a pending question closes it and opens a new one. Other lines may be resumed after arbitrarily many intervening questions. All previous correct answers remain available as supplementary premises. This convention defines the portfolio being assessed. It is not a claim that learning evidence expires.
+* Every submitted case is discussed once. An error receives the designated lecture correction. One successful justified link earns one count. No changes to the recorded grades, time discount, memory bonus, outcome filtering or simulated ability updates are used. Authored prompts have not been independently validated. An issued question followed by a recorded success does not prove the student answered that new question or learned from it.
+
+## Reproduction
+
+Use Python 3.11+ and a C++17 compiler with unsigned 128-bit integers. From replay/ follow the previous seminar instructions to build transfer, old, A and B. Use the same MOOCCubeX release. All caches and outputs should stay private.
+
+```sh
+python3 -m eduplan_v3.handoff.source /local/MOOCCubeX /local/transfer /local/C
+python3 -W error -m unittest -q test_handoff test_seminar
+python3 -m eduplan_v3.handoff.audit /local/transfer /local/old /local/C /local/reports/C --panel C
+python3 -m eduplan_v3.handoff.batch /local/transfer /local/old /local/A /local/B /local/C /local/reports --jobs 4
+```
+
+The batch command recomputes all panels in one run. Its temporary shared cache contains compiled policies for identical public graphs, prior evidence and historical counts. Python checks every node of each tree, including unsupported feedback. The tests compare the C++ search to explicit enumeration of initial orders and binary defer decisions on small tasks.
+
+## Results and scope
+
+* The grounded condition is primary. In C, 107 learners provided 307 seminars. Full search achieved 1,699 supported examples. The optimal one-pass deferral policy scored 1,697, with differences of 0, +1, 0 and +1. At learner level 105 tied and two favored full search. The immediate policy with optimal tie resolution scored 1,673. The recent baseline scored 782, including lost access to historical citations. This is a joint retrieval and scheduling effect.
+* In coverage.csv, expected and strict describe fitted values. The post hoc blocked count changes a previously linked success to a plain introduction and holds observed marks, order and intervening actions fixed. A previously chosen downstream case has no justified link left at that step in 919 of 1,132 checks, spanning 287 episodes. The teacher could still introduce it or replan. The checks describe rule consequences, not outcomes of interventions.
+* In paired.csv, unprompted lets plain successes open new lines. Reuse permits unlimited resumption of any earlier answer. Both controls tied the optimized FIFO policy on all 107 learners. Total counts under different rules are not interchangeable.
+* bounds.csv is a different, retrospective test. Each target has one preassigned primary source per public agenda and relevant earlier marks. Grant arbitrary order, hindsight, any compatible prompt and even future supplementary evidence. For a given sheet, each success anchored in the archive can be taken for free. Each error may independently start a probe. The remaining successes each have at most one primary predecessor. A valid successor must follow the predecessor's observed sign and meet the rule premises. A pending predecessor supports at most one successor. Descendant sets of the starts cannot overlap, and an isolated cycle cannot start. Sum the longest valid path from each start, then maximize the sum across sheets over all primary assignments. This is an upper bound for this restricted class. In C the pooled upper bound was 1,653. Re-optimizing separately for each cohort gave 517, 523, 387 and 271 against 520, 525, 391 and 263. Do not add pooled and cohort rows. This bound does not apply to an ordered list of alternative origins.
+* Post hoc controls use curriculum order to pick the first legal link. Priority and filter inherit the optimized FIFO priority and either follow it or delay currently unlinked cases. Scripted_defer re-optimizes both the initial priority and conditional deferrals for that same rule. The latter scored 1,697, compared with 1,642 for filter. Observed_branches.csv groups identical requests, relevant earlier marks and revealed prefixes with both outcomes observed. Counts are distinct branch points, not independent learners.
+* Synthesis is exploratory, designed after inspecting C. For every rule with two current premises, a teacher must have explicitly compared them before revealing the second success. A new comparison can be offered in either direction using the [named prompts](comparisons.json). A raw pair of successes cannot be converted retrospectively. Alternative derivations remain legal. For example, an application to item 49 can cite the comparison of 31 with 42 even after discussing another case. The scripted variant gives comparisons first priority. In C both fully adaptive and optimized deferral scored 1,681. Scripted deferral scored 1,679. This is not independent validation of that extension.
+
+The evidence supports dependence on prior teaching decisions within this rubric. It does not establish a stable advantage for unconstrained reordering. A policy that can repeatedly rescan a priority and skip any item as an arbitrary function of history could implement any adaptive order.
