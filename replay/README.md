@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [course-graph Track 1 pilot](eduplan_v3/curriculum/README.md) builds alternative review paths from MOOCCubeX chapters, assignments and timed lectures. It replays real submissions, checks when prior teaching decisions must change, and tests fixed orders with full history and repeated passes. The original 300-target panel and new course destinations are reported separately.
+
 The [full-path Track 1 pilot](eduplan_v3/pathway/README.md) joins individual MOOCCubeX exercise responses and playback, validates each prerequisite, and audits feedback order, fixed repertoires and online revisions. It leaves the original 300-task bank unchanged.
 
 The [personalized Track 1 portfolio pilot](eduplan_v3/portfolio/README.md) checks individual history, use of same-course assessment topics and changes to still-legal teaching plans. It includes competing fixed priorities, exact replay checks and integrated lessons that can reuse material.
