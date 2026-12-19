@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [cross-track design audit](construct_audit/README.md) checks paired scores, teaching shortcuts and the value of student feedback. It keeps the clinical review, native dialogue and hidden-state KT protocols separate.
+
 The [Track 1 sequential comparison pilot](eduplan_v3/rounds/README.md) tests whole-chapter teaching with conditional skipping, deferral, greedy feedback, independent pairs and fitted planning on four held-out MOOCCubeX groups.
 
 The [Track 1 chapter and rolling review pilot](eduplan_v3/unitreview/README.md) recovers repeated MOOCCubeX assignment placements and tests long-term memory, one-pass deletion, adaptive review and lecture-specific follow-up in two data structures courses.
