@@ -31,8 +31,8 @@ def manifest():
     return specs
 
 
-def build(root, transfer, folder):
-    specs = manifest()
+def build(root, transfer, folder, *, specs=None):
+    specs = manifest() if specs is None else specs
     generate(root, transfer, folder, manifest=specs)
     ids = catalog(root, bank())[0]
     positions = {}
@@ -52,13 +52,15 @@ def build(root, transfer, folder):
                         raise ValueError("Learner overlap")
                     positions[row["user_id"]] = k, len(samples[k])
                     samples[k].append(seq)
+    rosters = profiles(root / "entities/user.json", positions)
     align(
         folder,
         load(transfer, "catalog"),
         ids,
         samples,
-        profiles(root / "entities/user.json", positions),
+        rosters,
     )
+    return ids, samples, rosters
 
 
 if __name__ == "__main__":

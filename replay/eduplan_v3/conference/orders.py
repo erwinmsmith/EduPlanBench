@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from functools import lru_cache
-from itertools import permutations
+from itertools import chain, permutations
 from math import inf
 
 
@@ -85,7 +85,13 @@ def delete_bound(rows, need, f, d):
         return f
     n = len(rows[0])
     value = f
-    for order in permutations(range(n)):
+    # Try the two optimal branch orders before exhaustive enumeration. If
+    # either attains the adaptive lower bound with deletion, the proof is done.
+    if all((y,) * n in rows for y in (0, 1)):
+        return f
+    tree = optimum(rows, need, n)[-1]
+    preferred = [(*tree[0][:1], *tail) for tail in tree[1:]]
+    for order in chain(preferred, permutations(range(n))):
 
         @lru_cache(None)
         def solve(pos, pool, remaining, skipped, order=order):

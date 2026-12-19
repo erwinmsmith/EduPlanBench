@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [Track 1 chapter and rolling review pilot](eduplan_v3/unitreview/README.md) recovers repeated MOOCCubeX assignment placements and tests long-term memory, one-pass deletion, adaptive review and lecture-specific follow-up in two data structures courses.
+
 The [Track 1 active review pilot](eduplan_v3/conference/README.md) tests whether earlier work changes the first teaching decision and whether new evidence changes subsequent choices. It includes exact one-pass deletion controls and a separate audit of logged MOOCCubeX playback.
 
 The [longitudinal Track 1 pilot](eduplan_v3/longitudinal/README.md) constructs matched reviews from actual MOOCCubeX assignments. It tests which past results a teacher must retain, whether a fixed lesson catalog suffices and whether changing the order of evidence requests saves work.
