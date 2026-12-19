@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [full-path Track 1 pilot](eduplan_v3/pathway/README.md) joins individual MOOCCubeX exercise responses and playback, validates each prerequisite, and audits feedback order, fixed repertoires and online revisions. It leaves the original 300-task bank unchanged.
+
 The [personalized Track 1 portfolio pilot](eduplan_v3/portfolio/README.md) checks individual history, use of same-course assessment topics and changes to still-legal teaching plans. It includes competing fixed priorities, exact replay checks and integrated lessons that can reuse material.
 
 The [MOOCCubeX Track 1 planning pilot](eduplan_v3/bridge/README.md) adds a generator for dated playback evidence and a final lesson that must remain usable after new observations. It includes fixed schedules, memory ablations and exact checks for scheduling conflicts. The archived runner and bank stay reproducible.
