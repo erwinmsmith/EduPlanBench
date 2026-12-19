@@ -254,6 +254,51 @@ struct Solver {
             fixed.push_back(pick[u]);
         return best[0];
     }
+    // Select the best opening, then the best fixed tail for each first
+    // observation. No future marks may change that tail.
+    void once() {
+        if (!joint || !bridge)
+            throw invalid_argument("requires reconstruction GSR");
+        bridgeFixed();
+        N best = 0;
+        int first = -1;
+        vector<Order> result;
+        for (int j = 0; j < n; j++) {
+            vector<vector<int>> by(full + 1);
+            for (int r = 0; r <= full; r++)
+                if (probabilities[r] && !needs[r][j])
+                    by[r & batch[j]].push_back(r);
+            N total = 0;
+            vector<Order> plans;
+            for (int errors = 0; errors <= full; errors++)
+                if (!(errors & ~batch[j])) {
+                    Order path{j};
+                    fixed.clear();
+                    bestJoint = 0;
+                    fixedJoint(bit(j), by[errors], path);
+                    if (fixed.empty()) {
+                        fixed = path;
+                        for (int k = 0; k < n; k++)
+                            if (k != j)
+                                fixed.push_back(k);
+                    }
+                    plans.push_back(fixed);
+                    total += bestJoint;
+                }
+            if (first < 0 || total > best) {
+                first = j;
+                best = total;
+                result = std::move(plans);
+            }
+        }
+        cout << digits(mass[full]) << ' ' << digits(best) << ' ' << first;
+        for (const auto &order : result) {
+            cout << ' ';
+            for (int j : order)
+                cout << char('a' + j);
+        }
+        cout << '\n';
+    }
     N bestFixed() {
         if (bridge)
             return bridgeFixed();
@@ -473,6 +518,11 @@ int main(int argc, char **argv) {
                                  string(argv[1]) == "--bridge-adaptive");
     bool lifo =
         argc == 2 && (string(argv[1]) == "--stack" || string(argv[1]) == "--bridge-stack");
+    if (argc == 2 && string(argv[1]) == "--bridge-once") {
+        Solver s(true);
+        s.once();
+        return 0;
+    }
     if (argc != 1 && !partial && !lifo && string(argv[1]) != "--bridge")
         return 2;
     Solver s(bridge);
