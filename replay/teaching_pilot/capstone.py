@@ -56,6 +56,7 @@ def rebuild(
         }
         sealed = {k: np.asarray(model["E"][index[held[k]]])[bits[k]] for k in skills}
         extra["public"] = public
+        extra["alternate"] = {}
         for a, b in active:
             exams.append(((a, b), public[a] * public[b], sealed[a] * sealed[b], None))
             extra["mastery"].append((None, bits[a] * bits[b]))
@@ -71,7 +72,9 @@ def rebuild(
                     ],
                     axis=0,
                 )
-                extra["integrated"].append((None, avg[bits[a] + 2 * bits[b]]))
+                alternate = avg[bits[a] + 2 * bits[b]]
+                extra["alternate"][a, b] = alternate
+                extra["integrated"].append((None, alternate))
         for k in sorted(skills):
             extra["solo"].append((None, sealed[k]))
         for v in u.visits:
@@ -109,8 +112,8 @@ def rebuild(
 class Outcomes:
     """Read the same sampled actions on several endpoints without changing the plan."""
 
-    def __init__(self, course, audit):
-        self.names = ("dated", "integrated", "solo", "mastery")
+    def __init__(self, course, audit, *, terminal=("integrated", "solo", "mastery")):
+        self.names = ("dated", *terminal)
         self.counts = {name: sum(len(a[name]) for a in audit) for name in self.names}
         self.gains = {}
         self.baseline = np.zeros(len(self.names))

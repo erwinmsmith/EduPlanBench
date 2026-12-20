@@ -20,6 +20,8 @@ See [reusing materials and sharing practice time](instruction.md) for worked-exa
 
 See [responding to student reasoning and checking both skills](choices.md) for quotation-based correction, matched course appointments, dual exit checks and observed validation.
 
+See [responding to new reasoning and planning for application](transfer_plan.md) for one-update learner files, memory windows, matched exit checks and controlled practice allocations.
+
 ## Replay
 
 Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.

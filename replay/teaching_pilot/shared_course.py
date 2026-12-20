@@ -239,7 +239,16 @@ def report(p, e, y):
 
 
 def simulate(
-    c, reps, seed, mode, default=None, *, shared=True, record=None, initial=None
+    c,
+    reps,
+    seed,
+    mode,
+    default=None,
+    *,
+    shared=True,
+    record=None,
+    initial=None,
+    selector=None,
 ):
     """All tests and assigned exercises on a date are reported together.
     Condition on generated reports, never the answers in the source file.
@@ -254,6 +263,8 @@ def simulate(
         "returned",
     ):
         raise ValueError(mode)
+    if selector is not None and mode == "review":
+        raise ValueError("The review bound requires the default greedy planner")
     if mode == "review" and not shared:
         raise ValueError("Review is only defined on the shared syllabus")
     rng = np.random.default_rng(seed)
@@ -288,16 +299,26 @@ def simulate(
                 feasible = (
                     c.eligible(t, stock) if shared else c.restricted(day, slot, stock)
                 )
-                value = np.full(feasible.shape, -np.inf)
-                for k in np.flatnonzero(feasible.any(axis=0)):
-                    i, _ = c.skills[k]
-                    value[:, k] = dot(forecast[i], c.gains[t, k][0])
-                value[~feasible] = -np.inf
                 if mode == "review":
                     chosen = np.full(reps, default[len(actions)])
                     if not feasible[:, chosen[0]].all():
                         raise ValueError("Infeasible default")
+                elif selector is not None:
+                    chosen = selector(t, forecast, feasible)
+                    if (
+                        chosen.shape != (reps,)
+                        or not np.issubdtype(chosen.dtype, np.integer)
+                        or (chosen < 0).any()
+                        or (chosen >= feasible.shape[1]).any()
+                        or not feasible[np.arange(reps), chosen].all()
+                    ):
+                        raise ValueError("Infeasible selection")
                 else:
+                    value = np.full(feasible.shape, -np.inf)
+                    for k in np.flatnonzero(feasible.any(axis=0)):
+                        i, _ = c.skills[k]
+                        value[:, k] = dot(forecast[i], c.gains[t, k][0])
+                    value[~feasible] = -np.inf
                     chosen = value.argmax(axis=1)
                 actions.append(chosen)
                 for k in np.unique(chosen):
