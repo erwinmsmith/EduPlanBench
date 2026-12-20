@@ -12,6 +12,8 @@ See [evidence order and early preparation](reasoning.md) for the worksheet, bind
 
 See [planning from archived work and choosing when to revise](pathways.md) for the source-dependent lesson, matched archive searches and optimal single-revision controls.
 
+See [dependent worksheets and continuous KT](continuity.md) for shared retrieval, dated teaching materials, full learner calendars and bounds on a single revision.
+
 ## Replay
 
 Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
