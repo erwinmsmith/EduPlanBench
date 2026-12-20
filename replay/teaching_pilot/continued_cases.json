@@ -1,0 +1,41 @@
+[
+ {"unit":"9455e2b14f8f","steps":[["second discount","*",10,[50,100]],["third discount","*",10,[60,100]],["saved","+","second discount","third discount"]],"draft":["!0",6,"!6"],"assumption":"Apply both advertised discounts when buying three shirts.",
+ "openers":["explain","explain","explain"],"align":[[1,0,1,2]],"sessions":[
+ {"id":"2464bbc94323","replies":[{},{},{"0":5,"2":null},{},{"1":"!6"},{"1":6},{},{},{"2":11}]},
+ {"id":"ed6ec2845513","replies":[{},{"0":5,"1":"!6","2":"!8"},{},{},{},{"1":6,"2":11},{}]},
+ {"id":"d25444b0a1c8","replies":[{},{"0":5,"2":null},{},{"1":"!5","2":"!10"},{"1":6,"2":11}],"disclosures":[4]}]},
+ {"unit":"4436bbd3bb24","steps":[["bill","+",1600,400],["kilograms","/","bill",8]],"draft":["!1200","!150"],
+ "openers":["explain"],"align":[],"sessions":[{"id":"16217dd04a75","replies":[{},{},{},{"0":null},{"0":2000,"1":250}]}]},
+ {"unit":"9952b735185b","steps":[["paid cones","/",100,2],["paid per group","-",6,1],["free cones","/","paid cones","paid per group"]],"draft":[50,"!6","!8"],
+ "assumption":"The reference counts ten complete groups, including the free customer after the last paid group.",
+ "openers":["explain"],"align":[],"sessions":[{"id":"906b6cdc0fdd","replies":[{},{},{},{"1":5,"2":10},{"1":"!6","2":"!8"},{"1":5,"2":8},{"2":10},{}],"disclosures":[4,6]}]},
+ {"unit":"576c7cd6d6d3","steps":[["after snack","*",2,1],["before snack","+","after snack",1],["after party","*","before snack",2],["whole cake","*","after party",2]],"draft":[2,null,"!4","!8"],
+ "openers":["explain","explain","explain"],"align":[[1,0,1,2]],"sessions":[
+ {"id":"41fc0bbc6b5b","replies":[{},{},{},{},{},{},{"1":3},{},{"2":"!8","3":"!16"},{"3":"!8"}],"disclosures":[9]},
+ {"id":"aef470c4ac70","replies":[{},{},{"1":3},{},{"1":null},{"2":"!4"},{"1":3,"2":6,"3":8},{"2":"!4","3":"!8"},{"2":"!8"},{"2":6,"3":8},{"3":12}],"disclosures":[10]},
+ {"id":"c7b82e7b4e74","replies":[{},{"1":3,"2":"!3","3":"!24"},{"2":6,"3":"!48"},{},{},{}],"disclosures":[4]}]},
+ {"unit":"f62525c52ed5","steps":[["daily portions","/",105,5],["feeds per puppy","/","daily portions",7]],"draft":["!147","!21"],
+ "assumption":"One portion per puppy per feeding. The reference asks for simultaneous feeding rounds.",
+ "openers":["invite"],"align":[],"sessions":[{"id":"a1989e4b1764","replies":[{},{},{"0":null,"1":null},{"0":"!147","1":"!21"},{},{"1":"!105"},{"0":null,"1":null},{"0":21,"1":"!21"},{}]}]},
+ {"unit":"53a6688daa33","steps":[["own tires","*",4,2],["friend tires","*","own tires",3],["bicycle tires","-","friend tires",1,3],["bicycles","/","bicycle tires",2]],"draft":["!4","!12","!8","!4"],
+ "openers":["explain","own_tires","explain","explain"],"align":[[1,0,2,3]],"sessions":[
+ {"id":"c4ad4fd7a60d","replies":[{},{},{},{"0":8,"1":null,"2":null,"3":null},{},{"1":24},{"2":20,"3":10},{}]},
+ {"id":"998ee4faa9fb","replies":[{"0":8,"1":null,"2":null,"3":null},{"1":24,"2":20,"3":10},{}]},
+ {"id":"f669c2dfd868","replies":[{},{},{"0":8,"1":null,"2":null,"3":null},{"1":"!12","2":"!12","3":"!6"},{"1":24,"2":"!24","3":"!12"},{"2":20,"3":10},{}]},
+ {"id":"72ef58a12c37","replies":[{},{"0":"!12","1":"!36","2":"!36","3":"!18"},{"0":8,"1":24,"2":"!24","3":"!12"},{"2":"!28","3":"!12"},{"2":20,"3":10},{}],"disclosures":[5]}]},
+ {"unit":"502bdd9a83db","steps":[["first daily","+",20,5,10],["last daily","+",20,5,30],["first four","*",4,"first daily"],["last three","*",3,"last daily"],["week","+","first four","last three"]],"draft":["!35","!30","!65","!90","!155"],
+ "openers":["explain","weekly"],"align":[],"sessions":[
+ {"id":"2bc8aa86a013","replies":[{},{},{"2":"!125","4":"!215"},{"0":35,"2":140,"4":"!230"},{"1":"!50","3":"!150","4":"!380"},{"1":55,"3":165,"4":"!395"},{"4":305}]},
+ {"id":"6bdb9442c3f2","replies":[{},{},{},{"0":null,"1":null,"2":null,"3":null,"4":null},{},{},{},{}]}]},
+ {"unit":"dbcd72a02bff","steps":[["all sheep","/",81,[90,100]],["outside","*","all sheep",[10,100]]],"draft":["!81","!8"],
+ "openers":["explain","rounding"],"align":[],"sessions":[
+ {"id":"915c4251dcca","replies":[{},{},{"0":90,"1":null},{"1":9},{}]},
+ {"id":"762e1c985627","replies":[{},{"0":"!81","1":"!11"},{"1":"!9"},{}],"disclosures":[3]}]},
+ {"unit":"e37c14f054d7","steps":[["ticket budget","-",76,12],["child tickets","*",7,2],["adult budget","-","ticket budget","child tickets"],["adult ticket","/","adult budget",5]],"draft":["!76",14,"!62","!12.4"],
+ "openers":["explain","concessions","concessions_check"],"align":[],"sessions":[
+ {"id":"0f5b8aa4ec82","replies":[{},{"0":64,"2":null,"3":"52/5"},{},{},{"2":"!76"},{"2":"!76"},{},{},{"2":50,"3":10}]},
+ {"id":"3097e9ec1288","replies":[{},{},{"0":64,"2":null,"3":null},{},{"3":12},{"2":50,"3":null},{"3":10}]},
+ {"id":"c5528bf0c9cb","replies":[{},{},{"0":64,"2":50,"3":10}]}]},
+ {"unit":"f3d8d6c087ca","steps":[["initial","given",500],["at 300","/","initial",2],["at 400","/","at 300",2]],"draft":["!1000",null,"!250"],
+ "openers":["initial_speed"],"align":[],"sessions":[{"id":"07073ba43fff","replies":[{"0":500,"2":null},{"1":250},{"2":125}]}]}
+]

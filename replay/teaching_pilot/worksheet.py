@@ -27,7 +27,15 @@ def derive(steps):
     for name, op, *args in steps:
         if name in values:
             raise ValueError(name)
-        xs = [values[a] if isinstance(a, str) else Fraction(a) for a in args]
+        # JSON [numerator, denominator] represents a literal fraction.
+        xs = [
+            values[a]
+            if isinstance(a, str)
+            else Fraction(*a)
+            if isinstance(a, list)
+            else Fraction(a)
+            for a in args
+        ]
         if op == "given" and len(xs) == 1:
             values[name] = xs[0]
         elif len(xs) > 1:

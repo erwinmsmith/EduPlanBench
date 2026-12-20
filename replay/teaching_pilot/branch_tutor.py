@@ -122,6 +122,12 @@ def state_graph(sessions, case, spec):
 
 
 OPENERS = {
+    "own_tires": "How many tires are on the four bicycles?",
+    "weekly": "How long does Polly spend cooking?",
+    "rounding": "Why did you round the number of sheep?",
+    "concessions": "How much did the concessions cost?",
+    "concessions_check": "Where did you account for the concessions?",
+    "initial_speed": "What was the speed with 200 people aboard?",
     "explain": "Walk me through your solution.",
     "operations": "Which mathematical operations do we need?",
     "quantities": "Which groups does the question ask about?",
@@ -137,7 +143,7 @@ def canonical(graph, spec):
     # Prevent picking a simulated learner via greeting or first name. Marginalize
     # over all source replies to the corresponding instructional intent.
     def clean_prompt(e):
-        text = re.sub(r"^(?:winniw|steven)\s+", "", e.question, flags=re.IGNORECASE)
+        text = re.sub(r"^(?:winniw|steven|jia)\s+", "", e.question, flags=re.IGNORECASE)
         text = re.sub(r"^ok Emily ", "ok ", text, flags=re.IGNORECASE)
         return replace(e, question=text)
 

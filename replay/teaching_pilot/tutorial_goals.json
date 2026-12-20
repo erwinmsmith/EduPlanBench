@@ -1,0 +1,34 @@
+{
+  "041fd99708b5": [
+    [1,[0,3],"Break the total into whole and fractional dozens."],
+    [1,[1],"Check the student's combination of intermediate quantities."]
+  ],
+  "7fb2bb50684e": [[1,[1,2],"Refocus the count on the groups named in the question."]],
+  "6555e7b4a886": [
+    [1,[0],"Ask for the size of the collection remaining after the sale."],
+    [1,[2],"Ask why the new cards were added to the original inventory."]
+  ],
+  "83cce358c20a": [
+    [1,[0,1],"Distinguish current inventory from projected weekly supply."],
+    [2,[0,1],"Recheck how many flies are currently in the bottle."]
+  ],
+  "f08390a3a79c": [[1,[0,1],"Check the reference population for each fraction."]],
+  "4417e0d05382": [[1,[0,1],"Use a purchase and resale example to examine the net cash change."]],
+  "a7ec8668d46c": [
+    [1,[0,1],"Challenge the substitution of 12 for the unknown age."],
+    [2,[0,1],"Revisit whose age was given in the problem."]
+  ],
+  "9455e2b14f8f": [
+    [1,[0],"Find the price of the first shirt."],
+    [1,[1,2],"Revisit the discount applied to the second shirt."]
+  ],
+  "576c7cd6d6d3": [
+    [1,[0],"Start with the number of pieces eaten at midnight."],
+    [1,[1],"Use a separate pizza example to reconstruct the pre-snack total."],
+    [1,[2],"Provide the pre-snack total and ask the learner to locate the error."]
+  ],
+  "53a6688daa33": [
+    [1,[0,3],"Determine the number of tires on the original bicycles."],
+    [1,[2],"Ask the learner to justify the claimed number of tires on the friend's cycles."]
+  ]
+}
