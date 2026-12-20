@@ -365,7 +365,6 @@ def schedule(lesson, view, offers, order=None, after=-1, revisit=False):
     ends = view["ends"]
     last = max(ends)
     ready = view["pages"]
-    rankings = {k: j for j, k in enumerate(order or ())}
     graph = neighbors(lesson)
     memory, later = offers
     options = {}
@@ -437,6 +436,29 @@ def schedule(lesson, view, offers, order=None, after=-1, revisit=False):
                 if gain:
                     table[u, v] = gain
         values.append(table)
+    return calendar_action(lesson, view, options, values, order, after, revisit)
+
+
+def calendar_action(
+    lesson,
+    view,
+    options,
+    values,
+    order=None,
+    after=-1,
+    revisit=False,
+    single=None,
+    introduced=None,
+):
+    """Choose the first action of a calendar using value tables for each edge."""
+    t = view["time"]
+    last = max(view["ends"])
+    ready = view["pages"]
+    rankings = {k: j for j, k in enumerate(order or ())}
+    graph = neighbors(lesson)
+    edges = dependencies(lesson)
+    if introduced is None:
+        introduced = {k for _, k in ready}
     best = (0.0, 0.0, 0)
     action = None
     slots = {k: t - 1 for k in graph}
@@ -446,8 +468,13 @@ def schedule(lesson, view, offers, order=None, after=-1, revisit=False):
         gains = [
             table.get((slots[p], slots[k]), 0.0) for (p, k), table in zip(edges, values)
         ]
+        additional = (
+            sum(single.get((k, when), 0.0) for k, when in slots.items())
+            if single
+            else 0.0
+        )
         score = (
-            sum(gains),
+            sum(gains) + additional,
             sum(g for g, (_, k) in zip(gains, edges) if k == lesson.final),
             -used,
         )
@@ -456,11 +483,7 @@ def schedule(lesson, view, offers, order=None, after=-1, revisit=False):
         for k, slot in slots.items():
             if slot >= t:
                 continue
-            nxt = (
-                rank
-                if revisit and any(j == k for i, j in ready)
-                else rankings.get(k, -1)
-            )
+            nxt = rank if revisit and k in introduced else rankings.get(k, -1)
             if nxt < rank:
                 continue
             for when in range(u, last + 1):
