@@ -24,6 +24,8 @@ See [responding to new reasoning and planning for application](transfer_plan.md)
 
 See [active teaching with learner work and integrated practice](studio.md) for executable follow-up exercises and practice actions that update both skills.
 
+See [building follow-up exercises automatically](automatic.md) to generate Track 2 tasks from MathDial records without project labels.
+
 ## Replay
 
 Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
