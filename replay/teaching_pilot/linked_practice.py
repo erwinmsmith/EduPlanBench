@@ -68,7 +68,7 @@ def update(pages, row):
             del pages[e.step]
 
 
-SETUP_REQUIRED = frozenset(("rebuild", "justify", "inspect", "guided"))
+SETUP_REQUIRED = frozenset(("formulate", "rebuild", "justify", "inspect", "guided"))
 
 
 def work_text(e):
@@ -78,6 +78,8 @@ def work_text(e):
 
 
 def note(lesson, card, archive):
+    if card.kind == "formulate":
+        return "Write the next calculation from the worked input and justify its value."
     if card.kind == "apply":
         return "Use your preceding result as an input in this new question."
     e = archive[card.source]
