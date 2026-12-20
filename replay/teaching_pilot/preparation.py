@@ -30,6 +30,9 @@ class PairLesson:
     end: tuple
     duration: int
     source: str
+    first_start: tuple = ()
+    pre_slots: int = 1
+    sizes: tuple = ()
 
 
 def sequence(records, items, m, tags, index, pairs, solo):
@@ -58,21 +61,21 @@ def sequence(records, items, m, tags, index, pairs, solo):
                     pos, b, first = earlier
                     abc = (a, b, c)
                     middle = history[pos + 1 :]
-                    solo_dates = sum(bool({a, c} & singles) for singles, _, _ in middle)
-                    mixed_dates = sum(bool({a, c} & multi) for _, multi, _ in middle)
+                    late = [r for r in middle if r[0].intersection((a, c))]
+                    solo_dates = len(late)
+                    if not late:
+                        late = [r for r in middle if r[1].intersection((a, c))]
                     # A mixed task may provide a practice time if no solo date
                     # exists. Preserve every original timetable without extra doses.
-                    h = solo_dates or mixed_dates
+                    h = len(late)
                     past = history[:pos]
-                    pre = next(
-                        (r for r in reversed(past) if r[0].intersection(abc)), None
-                    )
-                    if pre is None:
-                        pre = next(
-                            (r for r in reversed(past) if r[1].intersection(abc)), None
-                        )
-                    if pre and h:
-                        singles, mixed, snapshot = pre
+                    # Prefer all solo opportunities. Keep the old last-only
+                    # starting point for exact comparisons on the same windows.
+                    dates = [r for r in past if r[0].intersection(abc)] or [
+                        r for r in past if r[1].intersection(abc)
+                    ]
+                    if dates and h:
+                        singles, mixed, snapshot, _ = dates[-1]
                         if not solo_dates or not singles.intersection(abc):
                             source = "mixed"
                         elif {a, b} & singles:
@@ -87,6 +90,10 @@ def sequence(records, items, m, tags, index, pairs, solo):
                             tuple(end),
                             h,
                             source,
+                            tuple(dates[0][2][k] for k in abc),
+                            len(dates),
+                            tuple(sum(r[3][k] for k in abc) or 1 for r in dates)
+                            + tuple(sum(r[3][k] for k in (a, c)) or 1 for r in late),
                         )
                 previous[a] = (len(history), c, tuple(end))
             singles = {k for _, q, k, _ in rows if q in solo}
@@ -94,7 +101,14 @@ def sequence(records, items, m, tags, index, pairs, solo):
                 k for _, q, _, _ in rows if len(tags[q]) > 1 for k in tags[q] if k in p
             }
             # Keep the beginning of a tied timestamp, even if the slot is mixed.
-            history.append((singles, mixed, p.copy()))
+            history.append(
+                (
+                    singles,
+                    mixed,
+                    p.copy(),
+                    Counter(k for _, q, k, _ in rows if q in solo),
+                )
+            )
         for _, q, k, y in rows:
             if q in solo:
                 p[k] = update(m, index[q], p[k], y)
@@ -119,7 +133,7 @@ def cohorts(db, bank):
     return {"roster": roster, "development": [u for _, u in sorted(dev)[: len(roster)]]}
 
 
-def study(cache, production, raw, fit, out):
+def calibration(cache, production, raw, fit):
     def load(key):
         return json.loads((production / "art" / (key + ".json")).read_text())
 
@@ -135,7 +149,6 @@ def study(cache, production, raw, fit, out):
     if set(report) != set(frozen):
         raise ValueError("Different calibration")
     samples = cohorts(db, {r["key"] for r in load("T3")})
-    trans = matrices(m["T"][0])
     index = {q: i for i, (_, q) in enumerate(items["items"])}
     pairs = {q: tags[q] for q in index if len(tags[q]) == 2}
     pool = defaultdict(list)
@@ -147,6 +160,36 @@ def study(cache, production, raw, fit, out):
         bank[tuple(sorted(ks))].append(q)
     for qs in pool.values():
         qs.sort(key=lambda q: (-items["n"][index[q]], q))
+    return db, tags, items, m, samples, index, pairs, pool, bank, solo, frozen
+
+
+def instruments(lesson, model, items, index, pairs, bank, frozen):
+    a, b, c = lesson.abc
+    params = np.asarray(frozen[model])
+
+    def emit(q, key, params=params, ability=lesson.ability):
+        return oriented(
+            pairs[q],
+            key,
+            table(params, items["rate"][index[q]], ability),
+        )
+
+    public = [
+        np.mean([emit(q, key) for q in bank[tuple(sorted(key))]], axis=0)
+        for key in ((a, b), (a, c))
+    ]
+    sealed = [
+        [emit(q, (a, b)) for q in lesson.intro],
+        [emit(q, (a, c)) for q in lesson.end],
+    ]
+    return public, sealed
+
+
+def study(cache, production, raw, fit, out):
+    db, tags, items, m, samples, index, pairs, pool, bank, solo, frozen = calibration(
+        cache, production, raw, fit
+    )
+    trans = matrices(m["T"][0])
     coverage = []
     stats = []
     combos = []
@@ -175,25 +218,9 @@ def study(cache, production, raw, fit, out):
                     continue
                 scores = {}
                 for model in ("additive", "both"):
-                    params = np.asarray(frozen[model])
-
-                    def emit(q, key, params=params, ability=lesson.ability):
-                        return oriented(
-                            pairs[q],
-                            key,
-                            table(params, items["rate"][index[q]], ability),
-                        )
-
-                    public = [
-                        np.mean(
-                            [emit(q, key) for q in bank[tuple(sorted(key))]], axis=0
-                        )
-                        for key in ((a, b), (a, c))
-                    ]
-                    sealed = [
-                        [emit(q, (a, b)) for q in lesson.intro],
-                        [emit(q, (a, c)) for q in lesson.end],
-                    ]
+                    public, sealed = instruments(
+                        lesson, model, items, index, pairs, bank, frozen
+                    )
                     scores[model] = opening_plans(
                         lesson.start, public, sealed, tools, trans, h, preview=True
                     )

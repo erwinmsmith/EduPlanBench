@@ -9,6 +9,36 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
+def complete(secret, job):
+    h, payload = job
+    conn = http.client.HTTPSConnection("api.deepseek.com", timeout=90)
+    try:
+        conn.request(
+            "POST",
+            "/chat/completions",
+            payload.encode(),
+            {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + secret,
+            },
+        )
+        response = conn.getresponse()
+        raw = response.read()
+        if response.status != 200:
+            raise RuntimeError("HTTP " + str(response.status))
+        obj = json.loads(raw)
+        if obj["model"] != "deepseek-flash":
+            raise RuntimeError("Model mismatch")
+        return {
+            "key": h,
+            "answer": obj["choices"][0]["message"]["content"],
+            "usage": obj["usage"],
+            "model": obj["model"],
+        }
+    finally:
+        conn.close()
+
+
 def run(path, limit):
     os.umask(0o077)
     target = path / "answers.jsonl"
@@ -30,33 +60,7 @@ def run(path, limit):
         raise RuntimeError("Missing credential")
 
     def call(job):
-        h, payload = job
-        conn = http.client.HTTPSConnection("api.deepseek.com", timeout=90)
-        try:
-            conn.request(
-                "POST",
-                "/chat/completions",
-                payload.encode(),
-                {
-                    "Content-Type": "application/json",
-                    "Authorization": "Bearer " + secret,
-                },
-            )
-            response = conn.getresponse()
-            raw = response.read()
-            if response.status != 200:
-                raise RuntimeError("HTTP " + str(response.status))
-            obj = json.loads(raw)
-            if obj["model"] != "deepseek-flash":
-                raise RuntimeError("Model mismatch")
-            return {
-                "key": h,
-                "answer": obj["choices"][0]["message"]["content"],
-                "usage": obj["usage"],
-                "model": obj["model"],
-            }
-        finally:
-            conn.close()
+        return complete(secret, job)
 
     with target.open("a") as out, ThreadPoolExecutor(max_workers=4) as workers:
         jobs = todo[:limit]
