@@ -369,13 +369,26 @@ class Instructor:
             ]
             if isinstance(template, Coach):
                 candidates = [a for a in candidates if a.parent == template.parent]
-            if template in candidates:
-                return template
-            return min(
-                candidates,
-                key=lambda a: calendar.order(calendar.start, 0, a),
-                default=None,
-            )
+
+            def fit(action):
+                # A new diagnosis may change the action object without
+                # making the original broadcast or audience unavailable.
+                state, gain = calendar.transition(calendar.start, 0, action)
+                if isinstance(action, Coach):
+                    personal = sum(
+                        bool(d.personal & (1 << action.step))
+                        for i, d in state
+                        if i in action.cases
+                    )
+                    return (
+                        personal,
+                        len(action.cases),
+                        action.cases == template.cases,
+                        action == template,
+                    )
+                return gain, action.case == template.case, action == template
+
+            return max(candidates, key=fit, default=None)
         if self.strategy in ("immediate", "deadline", "ordered", "goal"):
             return calendar.heuristic(self.strategy)
         return calendar.plan(

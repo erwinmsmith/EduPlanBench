@@ -187,6 +187,14 @@ class Tutorials(unittest.TestCase):
                 room.score()["served"],
             )
 
+    def test_fixed_slot_can_still_reach_a_group_after_new_evidence(self):
+        topic = lesson([WAIT, FIRST], [WAIT, FIRST], draft=FIRST[1])
+        room = play(topic, "script")
+        self.assertEqual(room.actions[1], Explain(1, None, APPLY))
+        self.assertEqual(room.log[1]["closed"], (0, 1))
+        self.assertEqual(room.score()["personal_final"], 2)
+        self.assertEqual(room.score()["revised_final"], 0)
+
     def test_first_action_independent_of_future_work(self):
         for policy in STRATEGIES:
 

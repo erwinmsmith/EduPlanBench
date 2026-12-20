@@ -48,7 +48,7 @@ The planner holds visible evidence fixed for one planning pass, enumerates eligi
 |---|---|
 | history | Choose the calculation, recipients, timing, and public or individual feedback after every batch |
 | sequence | Always prioritize the earliest currently assignable reference step when setting practice. Reoptimize timing, recipients and explanations every round |
-| script | Plan dates, activity types, steps and application dependencies once after the first batch. Filter unavailable actions and allow new recipients or diagnoses within that template |
+| script | Plan dates, activity types, steps and application dependencies once after the first batch. Filter unavailable actions. Reassign a slot to the compatible audience and diagnosis with the most personal applications, then the greatest coverage. Preserve the original audience on ties |
 | ordered | Use a fixed reference priority with history filtering and last-chance feedback |
 | goal | Give the final step priority and avoid missing the last chance for feedback |
 | deadline | Prefer the least remaining time after accounting for assignment and feedback |
