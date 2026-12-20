@@ -32,9 +32,11 @@ See [choosing the next question and following up on a prior attempt](active_ques
 
 See [individual feedback and shared worked examples](tutorial_class.md) for the Track 2 classroom timetable, private and group tutoring decisions and executable case workbooks.
 
+See [planning from claims about quantities](reasoning_class.md) for Track 2 preparation from incorrect drafts, sentence-level teaching decisions and linked exercises across later responses.
+
 ## Replay
 
-Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
+Run from the repository's replay directory. Use the [cross-track audit](../construct_audit/README.md) environment. The quantity workshops also use NLTK 3.9.2. Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
 
 ```bash
 set -eu
