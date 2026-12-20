@@ -2,6 +2,8 @@
 
 These opt-in, offline pilots use the existing MOOCCubeX, MathDial and XES3G5M sources. They leave the released games, prompts, model receipts and paper tables intact. They evaluate mechanisms with rules and optimization. They cannot establish that teaching caused a human learner to improve.
 
+See the [extended three-track design](evidence.md) for course-wide objectives, observed tutoring branches and joint knowledge tracing.
+
 ## Replay
 
 Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.

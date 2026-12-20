@@ -1,0 +1,47 @@
+[
+ {"openers":["explain", "explain", "operations", "explain"],"align":[[1,0,1,3]],"sessions":[
+ {"id":"f41419a036cf","base":true},
+ {"id":"ca79b52ad368","replies":[{},{},{},{},{}],"disclosures":[2,4]},
+ {"id":"802504bec2ac","replies":[{"2":"?"},{"2":30}]},
+ {"id":"31d46985c4b8","replies":[{},{"2":"!54"},{},{"2":30},{}]}
+ ]},
+ {"openers":["quantities", "explain", "explain"],"align":[[1,1,2]],"sessions":[
+ {"id":"ea3807616c9d","replies":[{"2":75},{}]},
+ {"id":"a43e087db41f","base":true},
+ {"id":"c1bc1c4cfca5","replies":[{},{"2":75},{}]}
+ ]},
+ {"openers":["explain", "invite"],"align":[],"sessions":[
+ {"id":"daa795471415","base":true},
+ {"id":"1117f16049fe","replies":[{},{},{},{},{"1":2000,"2":10000},{},{},{}]}
+ ]},
+ {"openers":["explain", "remaining", "explain"],"align":[[1,0,2]],"sessions":[
+ {"id":"f3933b3a9e28","replies":[{},{"1":"!18","4":"!45"},{},{"1":9,"4":36}]},
+ {"id":"68bba10701e6","replies":[{"1":9,"4":null},{"1":"!18","4":"!45"},{},{},{"1":9,"4":36}]},
+ {"id":"6d23296c873c","base":true}
+ ]},
+ {"openers":["explain", "explain"],"align":[[1,0,1],[2,0,1]],"sessions":[
+ {"id":"694b9b7337f9","base":true},
+ {"id":"98c9ae81b3e8","replies":[{},{},{"2":10},{},{"2":"!70"},{"2":10,"3":4}]}
+ ]},
+ {"openers":["explain", "explain"],"align":[[1,0,1]],"sessions":[
+ {"id":"396f4c2899b4","base":true},
+ {"id":"36f910ca415b","replies":[{},{"1":"!10","2":"!31"},{"0":50,"1":25,"2":6}]}
+ ]},
+ {"openers":["explain", "explain", "net"],"align":[[1,0,1]],"sessions":[
+ {"id":"52d9356dbc73","replies":[{},{},{},{"0":"!-20","1":null},{"1":"!-12"},{"0":20,"1":12}]},
+ {"id":"d21957c34d6e","replies":[{},{"0":20,"1":null},{"1":"!3"},{"1":12},{"1":"?12"}]},
+ {"id":"2970a2268d3f","base":true}
+ ]},
+ {"openers":["cycle", "explain"],"align":[],"sessions":[
+ {"id":"ff1652242277","base":true},
+ {"id":"86ee66b2995c","replies":[{},{"1":5,"2":66,"3":330}]}
+ ]},
+ {"openers":["explain", "explain"],"align":[[1,0,1],[2,0,1]],"sessions":[
+ {"id":"77ca79201114","base":true},
+ {"id":"86d5ee5be911","replies":[{},{},{"0":15,"1":"!10","3":"!20","4":"!57"},{"1":13},{"2":26,"3":27,"4":"!64"},{"3":31,"4":"!68"},{"1":"!10","2":null,"3":"!20","4":"!57"},{"1":13,"2":26,"3":31,"4":71}]}
+ ]},
+ {"openers":["reveal", "explain"],"align":[],"sessions":[
+ {"id":"34625c4ee697","base":true},
+ {"id":"2d17772b593b","replies":[{"1":"!2400","2":"!700"},{"1":1400,"2":700},{}]}
+ ]}
+]
