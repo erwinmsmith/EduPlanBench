@@ -6,6 +6,8 @@ See the [extended three-track design](evidence.md) for course-wide objectives, o
 
 The [follow-up experiments](cycles.md) test verified cross-unit transfer, reply-dependent diagnoses and paired integrated retests.
 
+See [tutoring handoffs and cross-combination teaching](bridges.md) for the 300-problem allocation study, the annotated release task and the two-assessment KT experiment.
+
 ## Replay
 
 Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
