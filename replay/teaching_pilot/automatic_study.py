@@ -67,7 +67,7 @@ def play(record, lesson, policy):
     return room
 
 
-def export_task(files, rec, lesson, problem):
+def export_task(files, rec, lesson, problem, *, include_prompts=False):
     steps = [
         {
             "step": i + 1,
@@ -89,6 +89,8 @@ def export_task(files, rec, lesson, problem):
         "turns": len(rec.turns),
     }
     replies = {"record": rec.number, "submissions": [reply for _, reply in rec.turns]}
+    if include_prompts:
+        replies = {"record": rec.number, "turns": rec.turns}
     for f, r in zip(files, (header, replies), strict=True):
         f.write(json.dumps(r, ensure_ascii=False) + "\n")
 

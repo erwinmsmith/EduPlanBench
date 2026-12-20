@@ -64,14 +64,29 @@ def update(pages, row):
     """
     for e in row:
         old = pages.get(e.step)
-        if old and e.kind != "reuse" and old.kind != e.kind:
+        if old and e.kind not in ("reuse", "guided", "justify") and old.kind != e.kind:
             del pages[e.step]
+
+
+SETUP_REQUIRED = frozenset(("rebuild", "justify", "inspect", "guided"))
+
+
+def work_text(e):
+    if e.calc.tree is None:
+        return e.calc.line
+    return render(e.calc.tree) + " = " + str(e.calc.stated)
 
 
 def note(lesson, card, archive):
     if card.kind == "apply":
         return "Use your preceding result as an input in this new question."
     e = archive[card.source]
+    if e.kind == "justify":
+        return "Explain where your stated amount comes from. Write the setup and calculate it."
+    if e.kind == "inspect":
+        return "Identify the quantity in your statement. Set it up from the given inputs and check the result."
+    if e.kind == "guided":
+        return "The preceding question mentioned this number. Reconstruct the calculation before applying it."
     if e.kind == "carry":
         return (
             "Keep your method. Replace the earlier result before you calculate again."
@@ -97,13 +112,13 @@ class LessonRoom:
     """Instructor interface. The initial draft and reference are shared. No
     future work is visible, and each reply permits one teaching decision."""
 
-    def __init__(self, record, lesson):
+    def __init__(self, record, lesson, *, reader=stream):
         if not record.turns or not lesson.linked:
             raise ValueError("Need a dialogue and a connected final calculation")
         self._record = record
         self.lesson = lesson
         self.steps = ancestors(lesson)
-        self._stream = stream(record, lesson)
+        self._stream = reader(record, lesson)
         self.pages = {}
         self._archive = {e.at: e for e in next(self._stream)}
         self.time = 0
@@ -250,6 +265,7 @@ class Assignment:
 
     def __init__(self, lesson, pages, archive, *, inputs=None):
         self.hypothesis = None
+        self.comparisons = {}
         self._lesson = lesson
         self._pages = dict(pages)
         self._archive = dict(archive)
@@ -318,32 +334,27 @@ class Assignment:
                 else f"Suppose step {self.hypothesis[0] + 1} still gave {self.hypothesis[1]}. What would follow using the corrected method?",
                 "kind": card.kind,
                 "original_context": row.line.split("=")[0].strip()
-                if card.kind != "rebuild" and self.hypothesis is None
+                if card.kind not in SETUP_REQUIRED and self.hypothesis is None
                 else None,
-                "student_work": render(e.calc.tree) + " = " + str(e.calc.stated)
-                if e
-                else None,
-                "earlier": tuple(
-                    render(self._archive[src].calc.tree)
-                    + " = "
-                    + str(self._archive[src].calc.stated)
-                    for _, src in e.carried
-                )
+                "student_work": work_text(e) if e else None,
+                "earlier": tuple(work_text(self._archive[src]) for _, src in e.carried)
                 if e
                 else (),
                 "inputs": tuple(map(str, leaves(tree))),
                 "from_steps": tuple(
                     p for p in self._lesson.parents[k] if p in self._live
                 ),
-                "expression": None if card.kind == "rebuild" else render(tree),
+                "expression": None if card.kind in SETUP_REQUIRED else render(tree),
             }
+            if k in self.comparisons:
+                result[k]["comparisons"] = tuple(self.comparisons[k])
         return result
 
     def answer(self, step, value, *, setup=None):
         if step not in self.questions():
             raise ValueError("Complete the open input first")
         tree = replace(self._trees[step], {Slot(j): v for j, v in self.answers.items()})
-        if self._pages[step].kind == "rebuild":
+        if self._pages[step].kind in SETUP_REQUIRED:
             from .calculations import clean, expression
 
             if not setup:
@@ -352,7 +363,9 @@ class Assignment:
                 guess = expression(clean(setup))
             except (ValueError, ZeroDivisionError):
                 return False
-            if canonical(tree) != canonical(guess):
+            # A nonterminating earlier result is displayed as a fraction.
+            # Its printed numerator and denominator parse as a division.
+            if canonical(expression(render(tree))) != canonical(guess):
                 return False
         target = evaluate(tree)
         try:

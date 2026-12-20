@@ -83,19 +83,20 @@ def classify(node, calc, actual):
     return None
 
 
-def match(lesson, calc, at, history):
+def match(lesson, calc, at, history, *, alternatives=None):
     """Resolve the current expression against earlier submissions only.
     Prefer exact structure. Never guess when more than one step qualifies."""
     normal = lesson.run()
     options = defaultdict(list)
     for k, node in enumerate(lesson.nodes):
         deps = lesson.parents[k]
-        observed = [
-            (normal[j], history[j].calc.stated)
-            if j in history and history[j].calc.stated != normal[j]
-            else (normal[j],)
-            for j in deps
-        ]
+        choices = {j: {normal[j]: None} for j in deps}
+        for j in deps:
+            if alternatives is not None:
+                choices[j].update(alternatives.get(j, {}))
+            elif j in history:
+                choices[j][history[j].calc.stated] = history[j]
+        observed = [tuple(choices[j]) for j in deps]
         for values in product(*observed):
             template = replace(
                 node.tree, {Slot(j): v for j, v in zip(deps, values, strict=True)}
@@ -118,7 +119,11 @@ def match(lesson, calc, at, history):
             if kind is None:
                 continue
             priority = (kind == "rebuild", bool(changed))
-            sources = tuple((j, history[j].at) for j in changed)
+            sources = tuple(
+                (j, choices[j][v].at)
+                for j, v in zip(deps, values, strict=True)
+                if j in changed
+            )
             if kind == "reuse" and changed:
                 kind = "carry"
             options[priority].append(Entry(k, at, calc, kind, sources))
