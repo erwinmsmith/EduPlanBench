@@ -33,7 +33,7 @@ class Goal:
 class Syllabus:
     """Factor by connected knowledge component, with a common practice budget."""
 
-    def __init__(self, units, *, include_inactive=False):
+    def __init__(self, units, *, include_inactive=False, terminal_only=False):
         self.units = tuple(u for u in units if u.slots or include_inactive)
         if not any(u.slots for u in self.units):
             raise ValueError("No appointments")
@@ -71,6 +71,8 @@ class Syllabus:
                     date = v.date if y is not None else last + 1
                     goal = Goal(date, i, axes, p, q)
                     self.tests[date].append(goal)
+                    if terminal_only and y is not None:
+                        continue
                     self.goals.append(goal)
                     for k in axes:
                         key = self.offsets[i] + k
@@ -86,8 +88,12 @@ class Syllabus:
         if np.any(self.live @ self.inventory < self.remain):
             raise ValueError("No feasible full course")
         self.gains = {}
+        self.terminal_only = terminal_only
         for t, day in enumerate(self.days):
             for k in np.flatnonzero(self.live[t] & (self.inventory > 0)):
+                if terminal_only and t:
+                    self.gains[t, k] = self.gains[0, k]
+                    continue
                 i, axis = self.skills[k]
                 u = self.units[i]
                 pending = [
@@ -128,7 +134,7 @@ class Syllabus:
     def eligible(self, t, capacity):
         """Nested future menus. Reserve sufficient inventory at every later deadline."""
         viable = (capacity > 0) & self.live[t]
-        if t + 1 < len(self.days):
+        if not self.terminal_only and t + 1 < len(self.days):
             slack = capacity @ self.live[t + 1 :].T - self.remain[t + 1 :]
             if (slack < 0).any():
                 raise ValueError("Expired schedule")
@@ -232,7 +238,9 @@ def report(p, e, y):
     return q / q.sum(axis=1, keepdims=True)
 
 
-def simulate(c, reps, seed, mode, default=None, *, shared=True):
+def simulate(
+    c, reps, seed, mode, default=None, *, shared=True, record=None, initial=None
+):
     """All tests and assigned exercises on a date are reported together.
     Condition on generated reports, never the answers in the source file.
     """
@@ -253,7 +261,7 @@ def simulate(c, reps, seed, mode, default=None, *, shared=True):
     def prior():
         return [np.tile(u.prior, (reps, 1)) for u in c.units]
 
-    p = prior()
+    p = prior() if initial is None else [np.tile(v, (reps, 1)) for v in initial]
     q = prior()
     history = prior() if mode == "recent" else None
     stock = np.tile(c.inventory, (reps, 1))
@@ -301,6 +309,8 @@ def simulate(c, reps, seed, mode, default=None, *, shared=True):
                     stock[loc, k] -= 1
                     if mode != "review":
                         total[loc] += dot(grade[i][loc], c.gains[t, k][1])
+                        if record is not None:
+                            record(day, k, loc, grade[i][loc])
                     for projected, original in ((forecast, p), (grade, q)):
                         if projected[i] is original[i]:
                             projected[i] = projected[i].copy()

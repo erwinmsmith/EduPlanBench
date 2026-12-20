@@ -18,6 +18,8 @@ See [teaching during revision and following up after assessment](reconstruction.
 
 See [reusing materials and sharing practice time](instruction.md) for worked-example selection, archived teaching moves, matched scheduling controls and observed transfer checks.
 
+See [responding to student reasoning and checking both skills](choices.md) for quotation-based correction, matched course appointments, dual exit checks and observed validation.
+
 ## Replay
 
 Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
