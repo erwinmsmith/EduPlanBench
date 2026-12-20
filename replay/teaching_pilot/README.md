@@ -30,6 +30,8 @@ See [revising submitted work and planning the next practice assignment](lesson_r
 
 See [choosing the next question and following up on a prior attempt](active_questions.md) for Track 2 decisions before the reply, two-step applications and replay of a documented mistake.
 
+See [individual feedback and shared worked examples](tutorial_class.md) for the Track 2 classroom timetable, private and group tutoring decisions and executable case workbooks.
+
 ## Replay
 
 Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
