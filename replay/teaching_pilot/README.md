@@ -16,6 +16,8 @@ See [dependent worksheets and continuous KT](continuity.md) for shared retrieval
 
 See [teaching during revision and following up after assessment](reconstruction.md) for maintained worksheets, controlled solution release and recorded or parallel exit checks.
 
+See [reusing materials and sharing practice time](instruction.md) for worked-example selection, archived teaching moves, matched scheduling controls and observed transfer checks.
+
 ## Replay
 
 Run from the repository's replay directory. The dependencies are the same as for the [cross-track audit](../construct_audit/README.md). Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
