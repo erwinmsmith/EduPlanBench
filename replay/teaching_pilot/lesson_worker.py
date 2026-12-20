@@ -230,7 +230,7 @@ def conditions(case, ask):
     return runs
 
 
-def worker(path):
+def worker(path, run=conditions):
     from flash_worker import complete
 
     os.umask(0o077)
@@ -260,7 +260,7 @@ def worker(path):
             todo = {}
             for c in cases:
                 try:
-                    conditions(c, ask)
+                    run(c, ask)
                 except LookupError as e:
                     todo[digest(e.args[0])] = e.args[0]
             if not todo:

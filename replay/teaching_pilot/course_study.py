@@ -39,7 +39,7 @@ def optimum(beliefs, v):
     ).argmax(axis=1)
 
 
-def simulate(c, reps, seed):
+def simulate(c, reps, seed, *, compare_pairs=False):
     """Expected improvement using the sum of posterior values of revisions.
     Under any action, expected suffix value before observing equals its
     conditional expectation after observing plus the intervening test scores.
@@ -76,6 +76,15 @@ def simulate(c, reps, seed):
         mapping[d] = ans
         return ans
 
+    modes = ("rolling", "recent", "no_tests", "past_only", "returned")
+    if compare_pairs:
+        modes += ("skip_pairs",)
+        is_pair = []
+        for v in c.unit.visits:
+            is_pair.extend(len(axes) == 2 for axes, *_ in v.tests)
+            if v.choices:
+                is_pair.append(False)
+
     def run(mode):
         # Controller p, evaluation q. Test scores and actual form parameters
         # enter q only. recent keeps just the new signals and prior exposure.
@@ -84,12 +93,13 @@ def simulate(c, reps, seed):
             p = np.broadcast_to(c.unit.solo_start, (reps, n))
         step = 0
 
-        def see_test(p, q, z, a, b, u):
+        def see_test(p, q, z, a, b, u, pos):
             y = u < np.einsum("ij,j->i", q, b)
             return (
                 (
                     p
                     if mode in ("no_tests", "past_only")
+                    or (mode == "skip_pairs" and is_pair[pos])
                     else update(p, b if mode == "returned" else a, y)
                 ),
                 update(q, b, y),
@@ -109,7 +119,7 @@ def simulate(c, reps, seed):
                 and (j == 0 or early_dates[j - 1] != last_date)
             ):
                 p = z
-            p, q, z = see_test(p, q, z, a, b, tape[step])
+            p, q, z = see_test(p, q, z, a, b, tape[step], step)
             step += 1
         frontier = [(c.initial, np.arange(reps), p, q, z, np.full(reps, root))]
         gain = np.full(reps, base)
@@ -146,7 +156,9 @@ def simulate(c, reps, seed):
                     if mode == "recent":
                         a = r
                     for j, (e, f) in enumerate(tests[:count]):
-                        a, b, r = see_test(a, b, r, e, f, tape[step + j, which])
+                        a, b, r = see_test(
+                            a, b, r, e, f, tape[step + j, which], step + j
+                        )
                     item = c.item(d, k)
                     mark = tape[step + count, which] < np.einsum("ij,j->i", b, item)
                     a, b, r = (
@@ -167,7 +179,13 @@ def simulate(c, reps, seed):
                         ):
                             a = r
                         a, b, r = see_test(
-                            a, b, r, e, f, tape[step + count + 1 + j, which]
+                            a,
+                            b,
+                            r,
+                            e,
+                            f,
+                            tape[step + count + 1 + j, which],
+                            step + count + 1 + j,
                         )
                     new.append((nxt, which, a, b, r, target[current[loc]]))
             frontier = new
@@ -183,20 +201,13 @@ def simulate(c, reps, seed):
         return {
             "locked": fixed,
             "once": fixed,
-            "rolling": fixed,
-            "recent": fixed,
-            "no_tests": fixed,
-            "past_only": fixed,
-            "returned": fixed,
+            **dict.fromkeys(modes, fixed),
         }, np.full(reps, np.inf)
     one, times, _ = run("once")
     return dict(
         locked=fixed,
         once=one,
-        **{
-            k: run(k)[0]
-            for k in ("rolling", "recent", "no_tests", "past_only", "returned")
-        },
+        **{k: run(k)[0] for k in modes},
     ), times
 
 

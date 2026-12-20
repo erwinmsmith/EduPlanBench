@@ -1,7 +1,7 @@
 """A continuous XES learner calendar. Mark all tied items before any transition."""
 
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import groupby
 
 import numpy as np
@@ -30,6 +30,7 @@ class Unit:
     tools: tuple
     move: tuple
     solo_start: np.ndarray | None = None
+    skills: tuple = ()
 
     @property
     def questions(self):
@@ -177,7 +178,12 @@ def calendar(
             if tests or logged:
                 visits.append(Visit(t, tuple(tests), tuple(sorted(options)), logged))
         yield Unit(
-            prior, tuple(reversed(visits)), unused, tuple(model["T"][0]), solo_start
+            prior,
+            tuple(reversed(visits)),
+            unused,
+            tuple(model["T"][0]),
+            solo_start,
+            skills,
         )
 
 
@@ -422,10 +428,19 @@ def certificate(components, form):
     }
 
 
-def transfer(c, *, observe_tests=True):
+def transfer(c, *, observe_tests=True, hide_pairs=False):
     """Optimize both policy classes on public forms. Grade those same branches
     on the hidden item distribution without feeding back its parameters.
     """
+
+    # This secondary calendar only supplies observations, never rewards.
+    signals = c
+    if hide_pairs:
+        visits = tuple(
+            replace(v, tests=tuple(test for test in v.tests if len(test[0]) == 1))
+            for v in c.unit.visits
+        )
+        signals = Course(replace(c.unit, visits=visits))
 
     def solve(d, p, q):
         _, v = c.schedules(d)
@@ -450,8 +465,8 @@ def transfer(c, *, observe_tests=True):
                 wait.append(earned[:, None, :])
             else:
                 if observe_tests:
-                    left = split(c, d, k, p, 0)
-                    right = split(c, d, k, q, 1)
+                    left = split(signals, d, k, p, 0)
+                    right = split(signals, d, k, q, 1)
                 else:
 
                     def only_practice(rows, skill=k):
@@ -478,7 +493,7 @@ def transfer(c, *, observe_tests=True):
         )
 
     p0 = c.unit.prior[None, :]
-    prior_tests = c.early if observe_tests else ()
+    prior_tests = signals.early if observe_tests else ()
     a, b = solve(
         c.initial, likelihood(p0, prior_tests, 0), likelihood(p0, prior_tests, 1)
     )
