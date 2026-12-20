@@ -1,0 +1,110 @@
+[
+ {"unit":"041fd99708b5","probes":[
+ "Each pack contains p pens. How many pens are in two full packs?",
+ "A full pack contains p pens. What is a half pack?",
+ "You have f pens in full packs and h more in a half pack. What belongs in the total?"],
+ "given":[[0,4,2],[0,9,0],[1,1,0,1],[1,2,2],[1,4,2]],"worked":[[0,7,2],[0,9,2],[1,3,2],[3,1,2]]},
+ {"unit":"7fb2bb50684e","probes":[
+ "There are twice as many insects as people. If you count i insects, how many people are there?",
+ "There are half as many sheep as people. How many sheep correspond to h people?",
+ "Of i insects, s sheep and h people, which groups count toward the total of sheep and humans?"],
+ "given":[],"worked":[[0,0,2],[1,3,2],[2,1,2]]},
+ {"unit":"9a7d95af4617","probes":[
+ "A clinic counts f cases, then half that number the next week. What is the second count?",
+ "The report lists t new cases in week three. What number belongs in that week's row?",
+ "Write a total from the three weekly counts f, s and t."],
+ "given":[[0,2,1],[0,4,0,1],[0,6,0,1,2],[1,2,0],[1,4,1]],"worked":[[0,4,2]]},
+ {"unit":"6555e7b4a886","probes":[
+ "You sell half of n cards. How many have you sold?",
+ "You owned n cards and sold s. How many original cards do you still own?",
+ "You sold s cards at p per card. What sum did you receive?",
+ "Each new card costs c. How many can you buy with r if you spend it all?",
+ "You kept k cards and bought b more. What is your final collection size?"],
+ "given":[[0,3,1],[1,0,0],[1,4,0],[2,5,0],[2,6,1,3],[2,7,4]],"worked":[]},
+ {"unit":"83cce358c20a","probes":[
+ "A frog needs f flies each day for d days. How many does it need?",
+ "You catch m flies before lunch and a after. How many did you catch?",
+ "Of c captured flies, e escape. What is the current stock?",
+ "The frog needs n flies and you already have b. What is still missing?"],
+ "given":[[0,1,0],[0,4,0],[0,6,0,2],[1,2,0,2],[1,5,0,2]],"worked":[]},
+ {"unit":"f08390a3a79c","probes":[
+ "Half the entire audience has brown eyes. With n people and b blue-eyed people, which base gives the brown count?",
+ "A quarter of all n people have black eyes. Write the count without first removing any group.",
+ "From n people remove b with blue, r with brown and k with black eyes. How many remain?"],
+ "given":[],"worked":[[0,2,0,1],[0,3,0,1],[1,1,0,1],[1,2,0,1]]},
+ {"unit":"4417e0d05382","probes":[
+ "A game costs p to buy and returns r on resale. What net amount did you spend?",
+ "A budget of b falls by d each month. How many such months exhaust it?"],
+ "given":[[1,3,0],[2,1,0]],"worked":[[0,5,0],[2,4,1]]},
+ {"unit":"13874ad85553","probes":[
+ "You go f steps forward and b back. How far forward did you get?",
+ "You go f steps forward and b back. How many footsteps did you take?",
+ "A full cycle advances d steps. How many complete cycles yield a net distance of n?",
+ "You walk s footsteps in each of c complete cycles. How many footsteps in total?"],
+ "given":[[0,1,1],[0,3,1,2],[1,1,0,1]],"worked":[[0,3,3]]},
+ {"unit":"a7ec8668d46c","probes":[
+ "A child aged b is y years younger than Olaf. How old is Olaf?",
+ "Shannen is y years younger than Olaf, who is o. What is Shannen's age?",
+ "Shannen is s years old. What quantity is twice her age?",
+ "Jack is f years older than twice Shannen's age. If that doubled age is t, how old is Jack?",
+ "What represents the combined ages b, o, s and j of the four people?"],
+ "given":[[0,6,0],[0,7,3],[0,10,0,1,4],[1,5,1,3],[1,7,1,3]],"worked":[[0,5,2,3],[0,7,1,2],[1,5,2]]},
+ {"unit":"e41898e3f322","probes":[
+ "Thursday's harvest is half Wednesday's w. What is Thursday's harvest?",
+ "If total harvest is t and the first two days produced w and h, what did Friday contribute?",
+ "Of Friday's f kilograms, s have been sold. How much of Friday's stock remains?"],
+ "given":[[0,0,2],[0,1,2],[1,1,0]],"worked":[]},
+ {"unit":"9455e2b14f8f","probes":[
+ "An item priced p is discounted by fraction r. What amount is saved on that item?",
+ "The third item costs p before a discount of fraction s. How much is saved on it?",
+ "You save x on one item and y on another. What is the combined saving?"],
+ "given":[[0,8,0,1],[2,4,0,1,2]],"worked":[[1,5,0],[2,2,0]]},
+ {"unit":"4436bbd3bb24","probes":[
+ "At the till you have m in cash and are short by s. What is the bill?",
+ "The bill is b for cherries costing p per kilogram. How many kilograms are in the basket?"],
+ "given":[],"worked":[]},
+ {"unit":"9952b735185b","probes":[
+ "Sales were r at p per paid cone. How many customers paid?",
+ "Every group of n customers contains one free cone. How many customers pay in that group?",
+ "There are p paid customers and g pay in each complete group. How many free cones are issued if all groups are complete?"],
+ "given":[[0,1,0],[0,3,1],[0,4,2],[0,5,0,1],[0,6,0,1,2]],"worked":[[0,3,2]]},
+ {"unit":"576c7cd6d6d3","probes":[
+ "Twice the snack of s slices remains. How many slices remain?",
+ "There are l slices after a snack of s slices. How many were there before it?",
+ "You kept half of what was left after a party. If you kept k slices, how many were left after the party?",
+ "Half of a cake was left after a party. If that half was p slices, how large was the original cake?"],
+ "given":[[0,5,0],[0,7,1],[0,8,2],[0,9,2,3],[1,2,0],[1,3,1],[1,5,1],[1,6,1],[1,7,2],[1,9,1,2],[1,10,1,2,3],[2,1,0,1],[2,2,1],[2,3,2],[2,4,3]],
+ "worked":[[0,2,0],[0,3,0],[0,4,1],[0,5,1],[0,6,1],[0,7,2],[1,6,2],[1,10,3]]},
+ {"unit":"f62525c52ed5","probes":[
+ "A stock of p portions is spread evenly across d days. What is the daily amount?",
+ "There are r portions per day and n puppies. How many rounds of one portion per puppy are possible?"],
+ "given":[],"worked":[[0,7,0,1]]},
+ {"unit":"53a6688daa33","probes":[
+ "You own b bicycles. What quantity counts all their tires?",
+ "A friend has three times your tire count t. How many tires does the friend own?",
+ "A friend has f tires across bicycles, one unicycle and one tricycle. How many tires belong to the bicycles?",
+ "The bicycle tires total t. How many bicycles use them?"],
+ "given":[[1,1,0],[3,2,0],[3,3,1],[3,5,3]],"worked":[[2,4,1],[3,4,2]]},
+ {"unit":"502bdd9a83db","probes":[
+ "For one early day, breakfast, lunch and dinner take b, l and d minutes. What is the day's total?",
+ "On a later day only dinner changes to e minutes. What is the day's cooking time?",
+ "The first four days each take f minutes of cooking. How much time do those days use?",
+ "Each of the last three days takes g minutes. What time is spent on that group?",
+ "If the early group takes x minutes and the late group takes y, what is the time for the week?"],
+ "given":[],"worked":[]},
+ {"unit":"dbcd72a02bff","probes":[
+ "If fraction r of a flock equals f sheep in the pen, how many sheep are in the entire flock?",
+ "A fraction s of all n sheep is outdoors. How many sheep are outdoors?"],
+ "given":[[0,3,0],[1,1,0],[1,3,1]],"worked":[[0,3,1]]},
+ {"unit":"e37c14f054d7","probes":[
+ "You spent t in total, including c on snacks. How much went to tickets?",
+ "Two children each pay p. How much do their tickets cost?",
+ "Tickets cost t and children paid c. What amount was paid for the adults?",
+ "If n adults paid a altogether and all tickets cost the same, how much was one adult ticket?"],
+ "given":[[0,3,0],[1,3,0]],"worked":[[0,2,0],[0,8,2],[1,5,2]]},
+ {"unit":"f3d8d6c087ca","probes":[
+ "The stated speed at load n is v. What is your starting speed if the initial load is n?",
+ "After one additional group boards, speed halves. How fast is the ship if it started at v?",
+ "The next group again halves the speed. What speed follows the previous speed w?"],
+ "given":[],"worked":[]}
+]

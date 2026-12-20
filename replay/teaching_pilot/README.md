@@ -1,12 +1,14 @@
 # Educational decisions across returns, drafts and assessments
 
-These opt-in, offline pilots use the existing MOOCCubeX, MathDial and XES3G5M sources. They leave the released games, prompts, model receipts and paper tables intact. They evaluate mechanisms with rules and optimization. They cannot establish that teaching caused a human learner to improve.
+These opt-in pilots use the existing MOOCCubeX, MathDial and XES3G5M sources. They leave the released games, prompts, model receipts and paper tables intact. They evaluate mechanisms with rules and optimization. They cannot establish that teaching caused a human learner to improve.
 
 See the [extended three-track design](evidence.md) for course-wide objectives, observed tutoring branches and joint knowledge tracing.
 
 The [follow-up experiments](cycles.md) test verified cross-unit transfer, reply-dependent diagnoses and paired integrated retests.
 
 See [tutoring handoffs and cross-combination teaching](bridges.md) for the 300-problem allocation study, the annotated release task and the two-assessment KT experiment.
+
+See [evidence order and early preparation](reasoning.md) for the worksheet, binding consultation, optional Flash checks and expanded two-assessment design.
 
 ## Replay
 
