@@ -310,7 +310,9 @@ if __name__ == "__main__":
     p.add_argument("ledger", type=Path)
     p.add_argument("--calls", type=int, default=0)
     p.add_argument(
-        "--role", choices=("consult", "appointment", "clinic"), default="consult"
+        "--role",
+        choices=("consult", "appointment", "clinic", "response_sheet"),
+        default="consult",
     )
     a = p.parse_args()
     worker(a.ledger, a.calls, a.role)

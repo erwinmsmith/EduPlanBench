@@ -46,6 +46,8 @@ See [choosing which work to inspect](consultation.md) for independently shuffled
 
 See [personal tutoring visits and equivalent solution paths](appointments.md) for joint student and exercise choices, linked worksheets and exact scheduling with a conditional revision.
 
+See [following up on an unfinished calculation](response_sheet.md) for questions that stay open across visits, student contributions and alternative ways to finish the same problem.
+
 ## Replay
 
 Run from the repository's replay directory. Use the [cross-track audit](../construct_audit/README.md) environment. The quantity workshops also use NLTK 3.9.2. Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
