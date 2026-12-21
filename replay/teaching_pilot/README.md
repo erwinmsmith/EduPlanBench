@@ -40,6 +40,8 @@ See [authored MathDial workshops](workshop.md) for model-written calculations, d
 
 See [planning a lesson from a learner's work](board.md) for model-written solution graphs, masked objective choices and retrieval of earlier learner calculations.
 
+See [choosing a method across classes and problems](routes.md) for personal citations, a worked-example library, mixed seminars, and exact fixed-agenda comparisons.
+
 ## Replay
 
 Run from the repository's replay directory. Use the [cross-track audit](../construct_audit/README.md) environment. The quantity workshops also use NLTK 3.9.2. Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.

@@ -106,7 +106,19 @@ def inspect_card(data, options):
 
 
 def request(role, info):
-    if role == "goal":
+    if role == "seminar":
+        from .route_class import SEMINAR
+
+        instruction = SEMINAR
+    elif role in ("choose_example", "fill_example"):
+        from .route_examples import FILL, SELECT
+
+        instruction = SELECT if role == "choose_example" else FILL
+    elif role == "route":
+        from .route_actor import INSTRUCT
+
+        instruction = INSTRUCT
+    elif role == "goal":
         from .board_goals import GOAL
 
         instruction = GOAL
