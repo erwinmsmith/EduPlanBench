@@ -106,7 +106,20 @@ def inspect_card(data, options):
 
 
 def request(role, info):
-    if role in ("prepare", "bind"):
+    if role == "goal":
+        from .board_goals import GOAL
+
+        instruction = GOAL
+    elif role == "meaning":
+        from .board_language import MEANING
+
+        instruction = MEANING
+    elif role in ("outline", "schedule"):
+        from .board_plan import AUTHOR as OUTLINE
+        from .board_plan import TEACH as SCHEDULE
+
+        instruction = OUTLINE if role == "outline" else SCHEDULE
+    elif role in ("prepare", "bind"):
         from .workshop_binding import BIND, PLAN
 
         instruction = PLAN if role == "prepare" else BIND
