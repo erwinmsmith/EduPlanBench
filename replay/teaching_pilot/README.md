@@ -48,6 +48,8 @@ See [personal tutoring visits and equivalent solution paths](appointments.md) fo
 
 See [following up on an unfinished calculation](response_sheet.md) for questions that stay open across visits, student contributions and alternative ways to finish the same problem.
 
+See [building a worked correction across a class](solution_board.md) for sharing cited subtotals, closing personal explanations and planning with a supplied curriculum.
+
 ## Replay
 
 Run from the repository's replay directory. Use the [cross-track audit](../construct_audit/README.md) environment. The quantity workshops also use NLTK 3.9.2. Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.

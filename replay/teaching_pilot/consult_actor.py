@@ -311,7 +311,14 @@ if __name__ == "__main__":
     p.add_argument("--calls", type=int, default=0)
     p.add_argument(
         "--role",
-        choices=("consult", "appointment", "clinic", "response_sheet"),
+        choices=(
+            "consult",
+            "appointment",
+            "clinic",
+            "response_sheet",
+            "solution_group",
+            "outline",
+        ),
         default="consult",
     )
     a = p.parse_args()
