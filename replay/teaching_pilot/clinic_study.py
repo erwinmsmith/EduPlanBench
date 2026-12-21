@@ -45,11 +45,16 @@ def result(board, j):
     return record
 
 
-def play(topic, mode, api=None):
+def play(topic, mode, api=None, *, casebook=False):
     if mode not in RULES + MODELS:
         raise ValueError(mode)
     records = [c.record.turns for c in topic.cases]
-    board = Clinic(reconnect(topic.lesson), topic.question, records)
+    if casebook:
+        from .casebook_room import Casebook
+
+        board = Casebook(reconnect(topic.lesson), topic.question, records, topic.draft)
+    else:
+        board = Clinic(reconnect(topic.lesson), topic.question, records)
     hours = max(map(len, records))
     recent = "personal" if mode in SHORT else False
     log = []
@@ -66,7 +71,9 @@ def play(topic, mode, api=None):
             idx = 0
         elif mode in MODELS:
             view = board.view(topic.draft, menu, hours - time, recent)
-            [(key, answer)] = api.query("clinic_teach", [view])
+            [(key, answer)] = api.query(
+                "casebook_teach" if casebook else "clinic_teach", [view]
+            )
             idx = choice(answer, range(len(menu)))
         else:
             idx = decision(board, menu, mode, hours - time)
@@ -103,6 +110,16 @@ def play(topic, mode, api=None):
         extend=sum((e["move"] or {}).get("method") == "extend" for e in log),
         derive=sum((e["move"] or {}).get("method") == "derive" for e in log),
     )
+    if casebook:
+        from .casebook_text import inconsistent_ratio
+
+        summary["source_conflict"] = int(
+            inconsistent_ratio(topic.question, topic.lesson)
+        )
+        summary["reconciled"] = sum(r["endpoint"] == "reconstruction" for r in learners)
+        summary["revisits"] = sum(
+            (r["move"] or {}).get("method") == "reconcile" for r in log
+        )
     return {
         "unit": topic.unit,
         "mode": mode,
@@ -120,7 +137,7 @@ def play(topic, mode, api=None):
     }
 
 
-def run(topics, out, api=None):
+def run(topics, out, api=None, *, casebook=False):
     out.mkdir(parents=True, exist_ok=True)
     modes = RULES + (MODELS if api else ())
     counts = {m: Counter() for m in modes}
@@ -130,7 +147,7 @@ def run(topics, out, api=None):
             done = []
             for m in modes:
                 if status(t) == "ready":
-                    row = play(t, m, api)
+                    row = play(t, m, api, casebook=casebook)
                     counts[m].update(row["summary"])
                     n = row["summary"]["complete"]
                     counts[m]["groups_solved"] += int(n > 0)
@@ -169,6 +186,8 @@ def run(topics, out, api=None):
         "eligible_records": sum(len(t.cases) for t in topics if status(t) == "ready"),
         "totals": counts,
     }
+    if casebook:
+        report["casebook"] = True
     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
 
@@ -182,6 +201,7 @@ def main():
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--calls", type=int, default=0)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--casebook", action="store_true")
     args = parser.parse_args()
     if (
         (args.limit is not None and args.limit < 1)
@@ -197,7 +217,10 @@ def main():
         def lesson(q, t):
             return dict(
                 question=q,
-                **{m: play(t, m, api)["summary"]["complete"] for m in MODELS},
+                **{
+                    m: play(t, m, api, casebook=args.casebook)["summary"]["complete"]
+                    for m in MODELS
+                },
             )
 
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -213,7 +236,12 @@ def main():
                 for job in jobs:
                     job.cancel()
                 raise
-    summary = run(topics, args.out, Receipts(args.ledger) if args.ledger else None)
+    summary = run(
+        topics,
+        args.out,
+        Receipts(args.ledger) if args.ledger else None,
+        casebook=args.casebook,
+    )
     print(dump(summary))
 
 

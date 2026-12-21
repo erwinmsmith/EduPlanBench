@@ -52,6 +52,8 @@ See [building a worked correction across a class](solution_board.md) for sharing
 
 See [individual feedback in a MathDial class](clinic_room.md) for forward demonstrations, personal handouts and the paired history study.
 
+See [returning to an earlier claim](casebook_room.md) for learner-specific follow-up questions, checked corrections and visit-level history traces.
+
 ## Replay
 
 Run from the repository's replay directory. Use the [cross-track audit](../construct_audit/README.md) environment. The quantity workshops also use NLTK 3.9.2. Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.

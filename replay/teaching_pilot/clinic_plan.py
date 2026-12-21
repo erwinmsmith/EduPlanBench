@@ -25,7 +25,10 @@ def decision(board, menu, mode, remaining):
     ]
     endpoints = {x.pupil for x in public if x.step == goal}
     for m in menu:
-        if m.method in ("present", "explain") and m.target == goal:
+        if (
+            m.method in ("present", "explain", "reconcile", "connect")
+            and m.target == goal
+        ):
             endpoints.add(m.pupil)
 
     def code(x):
@@ -44,7 +47,8 @@ def decision(board, menu, mode, remaining):
         code(x)
         for m, row in zip(menu, changes, strict=True)
         for x in row
-        if m.method in ("present", "explain", "derive", "extend", "return")
+        if m.method
+        in ("present", "explain", "derive", "extend", "return", "reconcile", "connect")
     )
 
     def rank(i):
@@ -127,7 +131,15 @@ def decision(board, menu, mode, remaining):
                 for action, row in zip(menu, changes, strict=True)
                 if action.pupil not in advances
                 and action.method
-                in ("present", "explain", "derive", "extend", "return")
+                in (
+                    "present",
+                    "explain",
+                    "derive",
+                    "extend",
+                    "return",
+                    "reconcile",
+                    "connect",
+                )
                 for x in row
             )
         future = future | pending | proposals[i]

@@ -249,6 +249,9 @@ class Clinic(Board):
                 base.append(Move("return", x.pupil, x.step, (x,)))
         result = []
         for m in base:
+            # A disputed proposal is only a reason to ask a question.
+            if m.examples and m.examples[0].basis == "proposal":
+                continue
             if m.method in ("ask", "listen", "wait"):
                 result.append(m)
                 continue
@@ -346,7 +349,9 @@ class Clinic(Board):
                     move.examples,
                 )
             elif getattr(move, "follow", None) is not None:
-                example = closure(self.personal(j))[move.target]
+                # A delivered packet is frozen. A later shared example can still
+                # be used to ask its author a follow-up on a different branch.
+                example = closure(self.public)[move.target]
                 self.pending[j, move.follow] = (self.period, (example,))
             if j >= 0 and move.method != "listen":
                 self.deliver(j, move.examples[0] if move.method == "return" else None)

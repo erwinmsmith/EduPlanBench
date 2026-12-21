@@ -250,7 +250,8 @@ def personal_score(board, j):
         "complete": int(done),
         "student": int(
             done
-            and finals[board.plan.final].basis not in ("error", "implicit", "guided")
+            and finals[board.plan.final].basis
+            not in ("error", "implicit", "guided", "proposal", "reconstruction")
         ),
         "explained": len(finals),
         "posted": len({x.step for x in board.personal(j)}),
