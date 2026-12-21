@@ -246,12 +246,13 @@ def teach(views, plans, roster, mode, api=None, *, paths=True):
 class Remote(Receipts):
     """Send the worker just the current observation. Verify receipts before reuse."""
 
-    def __init__(self, path, process):
+    def __init__(self, path, process, role="consult"):
         super().__init__(path)
         self.process = process
+        self.role = role
 
     def query(self, role, batch):
-        if role != "consult":
+        if role != self.role:
             raise ValueError("Unexpected remote request")
         out = []
         for observation in batch:
@@ -275,7 +276,7 @@ class Remote(Receipts):
         return out
 
 
-def remote_run(command, ledger, run):
+def remote_run(command, ledger, run, role="consult"):
     """The remote process reads the API credential first, never from its arguments."""
     with subprocess.Popen(
         command,
@@ -286,7 +287,7 @@ def remote_run(command, ledger, run):
     ) as proc:
         try:
             print(sys.stdin.readline().strip(), file=proc.stdin, flush=True)
-            result = run(Remote(ledger, proc))
+            result = run(Remote(ledger, proc, role))
         finally:
             proc.stdin.close()
         if proc.wait():
@@ -294,13 +295,13 @@ def remote_run(command, ledger, run):
     return result
 
 
-def worker(path, calls):
+def worker(path, calls, role="consult"):
     os.umask(0o077)
     api = Receipts(path, sys.stdin.readline().strip() if calls else None, calls)
     for line in sys.stdin:
         if not line.strip():
             continue
-        [(key, _)] = api.query("consult", [json.loads(line)])
+        [(key, _)] = api.query(role, [json.loads(line)])
         print(dump(api.cache[key]), flush=True)
 
 
@@ -308,5 +309,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("ledger", type=Path)
     p.add_argument("--calls", type=int, default=0)
+    p.add_argument(
+        "--role", choices=("consult", "appointment", "clinic"), default="consult"
+    )
     a = p.parse_args()
-    worker(a.ledger, a.calls)
+    worker(a.ledger, a.calls, a.role)

@@ -51,7 +51,7 @@ def diagnosis(entry):
     return "rebuild"
 
 
-def timeline(topic):
+def timeline(topic, *, composed=False):
     """Reconstruct every candidate's availability. No future record affects a prefix."""
     lesson = topic.lesson
     frames = defaultdict(list)
@@ -81,6 +81,15 @@ def timeline(topic):
                 continue
             _, reply = c.record.turns[t - 1]
             lookup = {at: (j, eq) for j, (at, eq) in enumerate(calculations(reply))}
+            if composed:
+                from .derivations import evidence
+
+                row = evidence(lesson, row, t, lookup)
+                solved.update(
+                    r.step
+                    for r in row
+                    if r.kind in ("reuse", "guided") and r.basis == "math"
+                )
             solved.update(c.steps[t - 1].exposed)
             # A reference can combine more than two operands on one line.
             # Admit an observed intermediate calculation if its exact terms
@@ -124,6 +133,16 @@ def timeline(topic):
                 index, eq = lookup[entry.at[1:]]
                 if eq != entry.calc:
                     raise AssertionError("Public equation and scored statement differ")
+                if composed and diagnosis(entry) in ("use", "recalculate"):
+                    from .consult_paths import downstream
+
+                    for b, program in downstream(lesson, a):
+                        if b not in solved:
+                            live[a].append(
+                                Opportunity(
+                                    i, t, index, a, b, diagnosis(entry), program
+                                )
+                            )
                 for p, k in edges:
                     if a not in (p, k):
                         continue
@@ -147,7 +166,7 @@ def timeline(topic):
     return dict(frames)
 
 
-def check(topic, options, proposal):
+def check(topic, options, proposal, *, composed=False):
     """Accept any live grounded application of the quoted work, including inverses."""
     card = proposal["card"]
     address = (proposal["case"], proposal["turn"], card["id"])
@@ -159,27 +178,38 @@ def check(topic, options, proposal):
         return None, "diagnosis"
     try:
         setup = expression(card["check"])
-        candidates = [
-            m
-            for m in candidates
-            if (
-                traceable(setup, topic.lesson, m.start)
-                if m.partial is None
-                else method(setup) == method(m.partial)
-            )
-        ]
-        if not candidates:
-            return None, "source_method"
-        program = expression(card["next"])
-        actual = transform(program)
-        matches = [o for o in candidates if transform(o.program) == actual]
-        if len({o.target for o in matches}) > 1:
-            return None, "ambiguous_dependency"
-        match = next(iter(matches), None)
-        if match is None:
-            return None, "wrong_dependency"
-        if not grounded(program, match.program, topic.lesson, match.target):
-            return None, "unverified_inputs"
+        if composed:
+            from .derivations import proves
+
+            program = expression(card["next"])
+            matches = [m for m in candidates if proves(topic.lesson, m, setup, program)]
+            if len({m.target for m in matches}) > 1:
+                return None, "ambiguous_dependency"
+            if not matches:
+                return None, "unproved_path"
+            match = matches[0]
+        else:
+            candidates = [
+                m
+                for m in candidates
+                if (
+                    traceable(setup, topic.lesson, m.start)
+                    if m.partial is None
+                    else method(setup) == method(m.partial)
+                )
+            ]
+            if not candidates:
+                return None, "source_method"
+            program = expression(card["next"])
+            actual = transform(program)
+            matches = [o for o in candidates if transform(o.program) == actual]
+            if len({o.target for o in matches}) > 1:
+                return None, "ambiguous_dependency"
+            match = next(iter(matches), None)
+            if match is None:
+                return None, "wrong_dependency"
+            if not grounded(program, match.program, topic.lesson, match.target):
+                return None, "unverified_inputs"
         result = evaluate(program, {0: evaluate(setup)})
         if (
             result != amount(card["value"])

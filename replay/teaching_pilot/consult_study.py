@@ -93,7 +93,7 @@ def schedule(topics, path):
     return result
 
 
-def grade(topics, ids, roster, frames, log):
+def grade(topics, ids, roster, frames, log, *, composed=False):
     stats = Counter(
         rounds=len(log),
         reviews=0,
@@ -144,6 +144,7 @@ def grade(topics, ids, roster, frames, log):
                 topics[a],
                 frames[a].get(t, ()),
                 {"case": i, "turn": c["turn"], "card": x["material"]},
+                composed=composed,
             )
             if hit and (a, hit.edge) in done:
                 hit, reason = None, "duplicate"

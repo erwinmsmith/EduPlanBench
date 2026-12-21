@@ -73,7 +73,7 @@ def valid_card(data, options):
     )
 
 
-def inspect_card(data, options):
+def inspect_card(data, options, *, composed=False):
     """A public calculator checks internal consistency. It has no answer key."""
     if data == {"pass": True}:
         return "pass"
@@ -95,7 +95,16 @@ def inspect_card(data, options):
         if data["move"] == "rebuild" and same:
             return "A rebuild must change the method or the inputs."
         follow = expression(data["next"])
-        transform(follow)
+        if composed:
+            from .calculations import leaves
+            from .workshop_math import X
+
+            # A distributed form can have multiple occurrences of x. The
+            # private proof must still establish a single effective dependency.
+            if list(leaves(follow)).count(X) <= 1:
+                transform(follow)
+        else:
+            transform(follow)
         if evaluate(follow, {0: checked}) != amount(data["value"]):
             return "The answer must equal next evaluated with x set to the result of check."
     except (ValueError, ArithmeticError, RecursionError, TypeError, IndexError):
@@ -106,7 +115,15 @@ def inspect_card(data, options):
 
 
 def request(role, info):
-    if role == "consult":
+    if role == "clinic":
+        from .appointment_choices import INSTRUCT
+
+        instruction = INSTRUCT
+    elif role == "appointment":
+        from .appointment_actor import INSTRUCT
+
+        instruction = INSTRUCT
+    elif role == "consult":
         from .consult_actor import CONSULT
 
         instruction = CONSULT

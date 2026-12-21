@@ -44,6 +44,8 @@ See [choosing a method across classes and problems](routes.md) for personal cita
 
 See [choosing which work to inspect](consultation.md) for independently shuffled MathDial classes, reviewed citations, and shared materials under identical feedback.
 
+See [personal tutoring visits and equivalent solution paths](appointments.md) for joint student and exercise choices, linked worksheets and exact scheduling with a conditional revision.
+
 ## Replay
 
 Run from the repository's replay directory. Use the [cross-track audit](../construct_audit/README.md) environment. The quantity workshops also use NLTK 3.9.2. Use Python 3.13 with assertions enabled. Run synthetic tests without any records using `python3 -m unittest test_teaching_pilot`. All other commands require the matching private input releases. Keep them local.
