@@ -106,7 +106,11 @@ def inspect_card(data, options):
 
 
 def request(role, info):
-    if role == "seminar":
+    if role == "consult":
+        from .consult_actor import CONSULT
+
+        instruction = CONSULT
+    elif role == "seminar":
         from .route_class import SEMINAR
 
         instruction = SEMINAR
