@@ -159,11 +159,14 @@ def chain(plan, k, by_step):
 class Board:
     """A private notebook per participant and a shared, cited solution."""
 
+    reader = staticmethod(submissions)
+    prerequisites = staticmethod(requires)
+
     def __init__(self, plan, problem, records):
         self.plan = plan
         self.problem = problem
         self.records = records
-        self.readers = [submissions(plan, problem, t) for t in records]
+        self.readers = [self.reader(plan, problem, t) for t in records]
         self.visits = [0] * len(records)
         self.working = set()
         self.pending = {}
@@ -189,7 +192,7 @@ class Board:
                 self.notes.pop(address)
                 self.posted.pop(address, None)
         for address, line in list(self.prompts.items()):
-            if line.pupil == j and line.step == k:
+            if line.pupil == j and line.step == k and line.basis != "bridge":
                 self.prompts.pop(address)
                 self.posted.pop(address, None)
         self.errors.pop((j, k), None)
@@ -227,14 +230,14 @@ class Board:
             if s.outcome != "returned":
                 self.pending.pop(key, None)
                 continue
-            if s.basis == "operand":
+            if s.basis in ("operand", "demonstrated"):
                 example = Line(
                     j,
                     n + 1,
                     s.position,
                     k,
                     self.plan.parents[k],
-                    "implicit",
+                    "implicit" if s.basis == "operand" else "guided",
                     s.line,
                     self.period,
                 )
@@ -254,7 +257,7 @@ class Board:
                 eq = eqs.get(s.position[1:])
                 if eq is None or not eq.accurate:
                     continue
-                deps = requires(self.plan, k, eq.tree)
+                deps = self.prerequisites(self.plan, k, eq.tree)
             elif active is not None:
                 # A correct verbal answer to a guided question fills its blank.
                 # It cannot certify any of the intermediate subtotals by itself.

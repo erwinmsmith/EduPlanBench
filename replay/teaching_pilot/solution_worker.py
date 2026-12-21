@@ -23,7 +23,7 @@ class Sessions:
         self.locks = {}
 
     def query(self, role, batch):
-        if role != "solution_group" or len(batch) != 1:
+        if role not in ("solution_group", "clinic_teach") or len(batch) != 1:
             raise ValueError("Expected one classroom decision")
         job = request(role, batch[0])
         h = job[0]

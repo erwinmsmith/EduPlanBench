@@ -124,7 +124,11 @@ def inspect_card(data, options, *, composed=False):
 
 
 def request(role, info):
-    if role == "solution_group":
+    if role == "clinic_teach":
+        from .clinic_room import INSTRUCTION
+
+        instruction = INSTRUCTION
+    elif role == "solution_group":
         instruction = SOLUTION_GROUP
     elif role == "response_sheet":
         instruction = RESPONSE_SHEET
