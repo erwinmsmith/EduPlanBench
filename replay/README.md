@@ -1,5 +1,7 @@
 # EduPlanBench replay experiments
 
+The [nine paper baselines](teaching_pilot/named_agents.md) run on the three frozen education tracks and generate the attributed KDD tables.
+
 The [teaching pilots](teaching_pilot/README.md) test cross-assignment evidence, mathematical feedback and knowledge tracing with cumulative assessments on the existing data sources.
 
 The [cross-track design audit](construct_audit/README.md) checks paired scores, teaching shortcuts and the value of student feedback. It keeps the clinical review, native dialogue and hidden-state KT protocols separate.

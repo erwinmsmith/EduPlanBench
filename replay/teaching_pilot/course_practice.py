@@ -225,8 +225,11 @@ def teach_term(term, reps, seed, mode):
         for j in np.unique(choice):
             i = term.owners[j]
             here = np.flatnonzero(choice == j)
-            for r in np.unique(used[here, j]):
-                loc = here[used[here, j] == r]
+            # Freeze cursors before any updates. Moving a row from r to r+1
+            # must never make that same row eligible twice on the current date.
+            cursors = used[here, j].copy()
+            for r in np.unique(cursors):
+                loc = here[cursors == r]
                 op = term.option(j, r)
                 before = p[i][loc]
                 gains[loc] += np.einsum("...i,i->...", before, op.grade)

@@ -8,10 +8,6 @@ import numpy as np
 
 from construct_audit.signals import boundary
 
-from .course_kt import mask
-from .crossover import oriented
-from .joint_kt import table
-
 
 @dataclass(frozen=True)
 class Exercise:
@@ -36,6 +32,10 @@ def modules(records, base, items, model, index, pairs, pool, bank, params, abili
     """Use the last recorded joint form(s) for each pair as an end-of-module exam.
     Earlier practice dates define an editable worksheet, one recommendation per date.
     """
+    from .course_kt import mask
+    from .crossover import oriented
+    from .joint_kt import table
+
     start = boundary(records, 150)
     used = {q for _, q, *_ in records[:start]}
     batches = [list(g) for _, g in groupby(records[start:], lambda x: x[0])]
@@ -216,8 +216,11 @@ def teach(module, kernel, n, seed, policy):
         u = rng.random(n)
         for j in np.unique(chosen):
             here = np.flatnonzero(chosen == j)
-            for r in np.unique(stock[here, j]):
-                loc = here[stock[here, j] == r]
+            # Freeze cursors before any updates. Moving a row from r to r+1
+            # must never make that same row eligible twice on the current date.
+            cursors = stock[here, j].copy()
+            for r in np.unique(cursors):
+                loc = here[cursors == r]
                 m, _, gain = moves[j, r]
                 gains[loc] += np.einsum("ij,j->i", p[loc], gain)
                 y = u[loc] < np.einsum("ij,j->i", p[loc], m.prob)

@@ -1,5 +1,7 @@
 # Educational decisions across returns, drafts and assessments
 
+Run the [nine paper baselines](named_agents.md) for the attributed comparison. The [earlier joint study](paper.md) documents preparation of the private bank and model-free controls.
+
 These opt-in pilots use the existing MOOCCubeX, MathDial and XES3G5M sources. They leave the released games, prompts, model receipts and paper tables intact. They evaluate mechanisms with rules and optimization. They cannot establish that teaching caused a human learner to improve.
 
 See the [extended three-track design](evidence.md) for course-wide objectives, observed tutoring branches and joint knowledge tracing.
